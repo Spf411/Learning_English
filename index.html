@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>learning English — منصة تعلم وتصنيف المفردات الإنجليزية</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Tahoma', 'Arial', 'sans-serif'],
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    :root {
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-text: #4338ca;
+    }
+    html[data-accent="emerald"] {
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: #ecfdf5;
+      --accent-text: #047857;
+    }
+    html[data-accent="blue"] {
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-text: #1d4ed8;
+    }
+    html[data-accent="rose"] {
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-soft: #fff1f2;
+      --accent-text: #be123c;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+    html.dark body {
+      background-color: #020617 !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark .surface-card {
+      background-color: #0f172a !important;
+      border-color: #1e293b !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark .surface-header {
+      background-color: rgba(15, 23, 42, 0.92) !important;
+      border-color: #1e293b !important;
+    }
+    html.dark .surface-input {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #f8fafc !important;
+    }
+    html.dark .surface-muted {
+      background-color: #1e293b !important;
+      color: #cbd5e1 !important;
+    }
+    html.dark .text-muted {
+      color: #94a3b8 !important;
+    }
+    .accent-bg {
+      background-color: var(--accent) !important;
+      color: #ffffff !important;
+    }
+    .accent-bg:hover {
+      background-color: var(--accent-hover) !important;
+    }
+    .accent-soft-bg {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+    html.dark .accent-soft-bg {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+    }
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen transition-colors duration-200">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation -->
+  <header class="surface-header sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <!-- <div class="accent-bg w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center font-bold text-base sm:text-lg shadow-sm">
+          Lx
+        </div> -->
+        <div class="hidden sm:block">
+          <h1 class="font-bold text-base leading-tight">learning English</h1>
+          <p class="text-[11px] text-slate-500 text-muted">قاموسك الذكي لتعلم الإنجليزية</p>
+        </div>
+      </div>
+
+      <!-- View Switcher -->
+      <nav id="main-nav" class="surface-muted flex items-center bg-slate-100 p-1 rounded-xl overflow-x-auto" aria-label="التنقل الرئيسي">
+        <button type="button" data-tab="dictionary" class="tab-btn whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-indigo-600 shadow-sm">
+          القاموس
+        </button>
+        <button type="button" data-tab="flashcards" class="tab-btn whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900">
+          المراجعة (SRS)
+        </button>
+        <button type="button" data-tab="quiz" class="tab-btn whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900">
+          اختبار سريع
+        </button>
+        <button type="button" data-tab="grammar" class="tab-btn whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900">
+          القواعد
+        </button>
+        <button type="button" data-tab="reading" class="tab-btn whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900">
+          القراءة
+        </button>
+        <button type="button" data-tab="ideas" class="tab-btn whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900">
+          المزايا
+        </button>
+      </nav>
+
+      <!-- Actions: Voice Dialect + Accent Color + Dark Mode -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="voice-toggle" type="button" title="تبديل لكنة النطق (أمريكي / بريطاني)" class="surface-card px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold hover:bg-slate-100 transition-colors cursor-pointer">
+          🇺🇸 US
+        </button>
+
+        <div id="accent-picker" class="hidden md:flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-slate-200 surface-card bg-white" title="تغيير لون الموقع">
+          <button type="button" data-accent="indigo" class="w-3.5 h-3.5 rounded-full bg-indigo-600 ring-2 ring-offset-1 ring-indigo-600" aria-label="لون بنفسجي"></button>
+          <button type="button" data-accent="blue" class="w-3.5 h-3.5 rounded-full bg-blue-600 opacity-70 hover:opacity-100" aria-label="لون أزرق"></button>
+          <button type="button" data-accent="emerald" class="w-3.5 h-3.5 rounded-full bg-emerald-600 opacity-70 hover:opacity-100" aria-label="لون أخضر"></button>
+          <button type="button" data-accent="rose" class="w-3.5 h-3.5 rounded-full bg-rose-600 opacity-70 hover:opacity-100" aria-label="لون وردي"></button>
+        </div>
+
+        <button id="refresh-btn" type="button" title="تحديث الموقع" class="surface-card w-9 h-9 rounded-xl border border-slate-200 bg-white flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">
+          <span id="refresh-icon" class="inline-block transition-transform duration-500">🔄</span>
+        </button>
+
+        <button id="theme-toggle" type="button" title="تبديل الوضع الليلي / النهاري" class="surface-card w-9 h-9 rounded-xl border border-slate-200 bg-white flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- TAB 1: DICTIONARY WORKSPACE -->
+    <section id="view-dictionary" class="space-y-6">
+
+      <!-- Daily Goal & Streak Banner -->
+      <div class="surface-card bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3">
+          <div class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold flex items-center gap-1.5">
+            <span>🔥</span>
+            <span>السلسلة: <span id="streak-days">1</span> يوم</span>
+          </div>
+          <div>
+            <div class="text-xs font-bold">هدف اليوم: <span id="daily-progress-text">0 / 10</span> نشاط</div>
+            <div class="text-[11px] text-slate-500 text-muted">يُحتسب بإضافة كلمة أو مراجعة بطاقة أو حل سؤال</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 sm:w-72">
+          <div class="flex-1 h-2.5 bg-slate-100 surface-muted rounded-full overflow-hidden">
+            <div id="daily-progress-bar" class="accent-bg h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <button id="edit-goal-btn" type="button" class="surface-muted px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-medium shrink-0 cursor-pointer">تعديل الهدف</button>
+        </div>
+      </div>
+
+      <!-- Quick Stats Row -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div class="surface-card bg-white border border-slate-200 rounded-2xl p-3.5">
+          <div class="text-xs text-slate-500 text-muted">إجمالي الكلمات</div>
+          <div id="stat-total" class="text-2xl font-bold mt-1">0</div>
+        </div>
+        <div class="surface-card bg-white border border-slate-200 rounded-2xl p-3.5">
+          <div class="text-xs text-slate-500 text-muted">تم إتقانها</div>
+          <div id="stat-mastered" class="text-2xl font-bold mt-1 text-emerald-600">0</div>
+        </div>
+        <div class="surface-card bg-white border border-slate-200 rounded-2xl p-3.5">
+          <div class="text-xs text-slate-500 text-muted">قيد التعلم</div>
+          <div id="stat-learning" class="text-2xl font-bold mt-1 text-amber-600">0</div>
+        </div>
+        <div class="surface-card bg-white border border-slate-200 rounded-2xl p-3.5">
+          <div class="text-xs text-slate-500 text-muted">للمراجعة اليوم</div>
+          <div id="stat-due" class="text-2xl font-bold mt-1 text-rose-600">0</div>
+        </div>
+        <div class="surface-card bg-white border border-slate-200 rounded-2xl p-3.5 col-span-2 sm:col-span-1">
+          <div class="text-xs text-slate-500 text-muted">المفضلة</div>
+          <div id="stat-favorites" class="text-2xl font-bold mt-1 text-indigo-600">0</div>
+        </div>
+      </div>
+
+      <!-- Two-Column Main Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Add New Word Panel -->
+        <aside class="surface-card lg:col-span-4 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm lg:sticky lg:top-24">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-bold text-base">إضافة كلمة جديدة</h2>
+            <span class="accent-soft-bg text-xs px-2.5 py-1 rounded-full font-medium">إدخال ذكي</span>
+          </div>
+
+          <div id="add-word-box" class="space-y-3.5">
+            <div>
+              <label for="input-en" class="block text-xs font-medium text-slate-600 text-muted mb-1">الكلمة بالإنجليزية *</label>
+              <input id="input-en" type="text" dir="ltr" placeholder="e.g. Resilient"
+                class="surface-input w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+
+            <div>
+              <label for="input-ar" class="block text-xs font-medium text-slate-600 text-muted mb-1">الترجمة بالعربية *</label>
+              <input id="input-ar" type="text" dir="rtl" placeholder="مثال: مرن / قادر على التكيف"
+                class="surface-input w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+
+            <div>
+              <span class="block text-xs font-medium text-slate-600 text-muted mb-1.5">تصنيف الكلمة (Part of Speech) *</span>
+              <div id="pos-selector" class="flex flex-wrap gap-1.5">
+                <button type="button" data-pos="noun" class="pos-pill px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-all bg-blue-600 text-white border-blue-600">اسم (Noun)</button>
+                <button type="button" data-pos="verb" class="pos-pill px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-emerald-400">فعل (Verb)</button>
+                <button type="button" data-pos="adj" class="pos-pill px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-purple-400">صفة (Adj)</button>
+                <button type="button" data-pos="adv" class="pos-pill px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400">ظرف (Adv)</button>
+                <button type="button" data-pos="other" class="pos-pill px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-rose-400">عبارة / أخرى</button>
+              </div>
+            </div>
+
+            <!-- Verb Conjugation Fields (Auto-shown for Verbs) -->
+            <div id="verb-fields" class="hidden grid grid-cols-2 gap-2 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
+              <div>
+                <label for="input-v2" class="block text-[11px] font-medium text-emerald-800 mb-1">التصريف الثاني (V2)</label>
+                <input id="input-v2" type="text" dir="ltr" placeholder="e.g. went"
+                  class="surface-input w-full px-2.5 py-1.5 rounded-lg border border-emerald-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label for="input-v3" class="block text-[11px] font-medium text-emerald-800 mb-1">التصريف الثالث (V3)</label>
+                <input id="input-v3" type="text" dir="ltr" placeholder="e.g. gone"
+                  class="surface-input w-full px-2.5 py-1.5 rounded-lg border border-emerald-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+            </div>
+
+            <!-- Topic Tag -->
+            <div>
+              <label for="input-tag" class="block text-xs font-medium text-slate-600 text-muted mb-1">الموضوع / الوسم (Tag)</label>
+              <select id="input-tag" class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="عام">عام (General)</option>
+                <option value="عمل">عمل (Work)</option>
+                <option value="سفر">سفر (Travel)</option>
+                <option value="تقنية">تقنية وبرمجة (Tech)</option>
+                <option value="محادثة">محادثة يومية (Daily)</option>
+                <option value="أكاديمي">أكاديمي (Academic)</option>
+              </select>
+            </div>
+
+            <!-- Collapsible Optional Details -->
+            <div>
+              <button type="button" id="toggle-extra-fields" class="text-xs text-indigo-600 font-medium hover:underline flex items-center gap-1">
+                <span id="extra-arrow">+</span>
+                <span>مثال، نطق صوتي، مترادفات وأضداد</span>
+              </button>
+              <div id="extra-fields" class="hidden mt-3 space-y-2.5 pt-3 border-t border-slate-100">
+                <div>
+                  <label for="input-phonetic" class="block text-xs font-medium text-slate-600 text-muted mb-1">النطق الصوتي (IPA)</label>
+                  <input id="input-phonetic" type="text" dir="ltr" placeholder="/rɪˈzɪl.jənt/"
+                    class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label for="input-example" class="block text-xs font-medium text-slate-600 text-muted">جملة مثال</label>
+                    <button id="suggest-example-btn" type="button" class="text-[11px] font-semibold text-indigo-600 hover:underline cursor-pointer">✨ اقتراح جملة تلقائياً</button>
+                  </div>
+                  <input id="input-example" type="text" dir="ltr" placeholder="She is remarkably resilient under pressure."
+                    class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label for="input-syn" class="block text-[11px] font-medium text-slate-600 text-muted mb-1">مترادفات (Synonyms)</label>
+                    <input id="input-syn" type="text" dir="ltr" placeholder="flexible, tough"
+                      class="surface-input w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                  <div>
+                    <label for="input-ant" class="block text-[11px] font-medium text-slate-600 text-muted mb-1">أضداد (Antonyms)</label>
+                    <input id="input-ant" type="text" dir="ltr" placeholder="fragile, weak"
+                      class="surface-input w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="form-error" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
+
+            <button id="add-word-btn" type="button" class="accent-bg w-full py-2.5 px-4 rounded-xl font-semibold text-sm shadow-sm transition-colors cursor-pointer">
+              + إضافة إلى قاموسي
+            </button>
+          </div>
+        </aside>
+
+        <!-- Word List & Filters -->
+        <div class="lg:col-span-8 space-y-4">
+
+          <!-- Search, Filter & Import/Export Toolbar -->
+          <div class="surface-card bg-white border border-slate-200 rounded-2xl p-4 space-y-3.5 shadow-sm">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <div class="relative flex-1">
+                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+                <input id="search-input" type="text" placeholder="ابحث بالكلمة، الترجمة، أو المترادف..."
+                  class="surface-input w-full pr-10 pl-4 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <select id="tag-filter" class="surface-input px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="all">كل المواضيع</option>
+                  <option value="عام">عام</option>
+                  <option value="عمل">عمل</option>
+                  <option value="سفر">سفر</option>
+                  <option value="تقنية">تقنية</option>
+                  <option value="محادثة">محادثة</option>
+                  <option value="أكاديمي">أكاديمي</option>
+                </select>
+                <select id="status-filter" class="surface-input px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="all">كل الحالات</option>
+                  <option value="due">للمراجعة اليوم</option>
+                  <option value="learning">قيد التعلم</option>
+                  <option value="mastered">تم الإتقان</option>
+                  <option value="favorite">المفضلة</option>
+                </select>
+                <select id="sort-select" class="surface-input px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="newest">الأحدث</option>
+                  <option value="alpha">أبجدي (A-Z)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <!-- Part of Speech Filter Chips -->
+              <div id="filter-chips" class="flex flex-wrap gap-1.5"></div>
+
+              <!-- Export / Import CSV -->
+              <div class="flex items-center gap-1.5">
+                <button id="export-csv-btn" type="button" class="surface-muted px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-medium transition-colors" title="تصدير القاموس كملف CSV">
+                  📤 تصدير CSV
+                </button>
+                <label class="surface-muted px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-medium transition-colors cursor-pointer" title="استيراد كلمات من ملف CSV">
+                  📥 استيراد CSV
+                  <input id="import-csv-input" type="file" accept=".csv" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Words Grid -->
+          <div id="words-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="surface-card hidden bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center">
+            <div class="text-3xl mb-2">📚</div>
+            <h3 class="font-bold">لا توجد كلمات مطابقة</h3>
+            <p class="text-sm text-slate-500 text-muted mt-1">جرب تغيير الفلتر أو أضف كلمة جديدة من النموذج الجانبي.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: FLASHCARDS & SPACED REPETITION (SRS) -->
+    <section id="view-flashcards" class="hidden max-w-2xl mx-auto space-y-6">
+      <div class="surface-card flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl p-4">
+        <div>
+          <h2 class="font-bold text-base">المراجعة الذكية (التكرار المتباعد SRS)</h2>
+          <p class="text-xs text-slate-500 text-muted">اقلب البطاقة ثم قيّم سهولتها لجدولة موعد مراجعتها القادم</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="flashcard-filter" class="surface-input px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs">
+            <option value="all">جميع الكلمات</option>
+            <option value="due">مستحقة للمراجعة اليوم</option>
+            <option value="learning">قيد التعلم فقط</option>
+            <option value="noun">الأسماء فقط</option>
+            <option value="verb">الأفعال فقط</option>
+            <option value="adj">الصفات فقط</option>
+          </select>
+          <span id="flashcard-counter" class="accent-soft-bg text-xs font-semibold px-3 py-1.5 rounded-xl">1 / 1</span>
+        </div>
+      </div>
+
+      <div id="flashcard-stage" class="perspective-1000">
+        <div id="flashcard-inner" class="relative w-full h-72 sm:h-80 cursor-pointer transition-transform duration-500 preserve-3d">
+          <!-- Front -->
+          <div class="surface-card absolute inset-0 backface-hidden bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-sm">
+            <span id="fc-pos-badge" class="px-3 py-1 rounded-full text-xs font-medium mb-3"></span>
+            <div id="fc-word" dir="ltr" class="text-3xl sm:text-4xl font-bold"></div>
+            <div id="fc-phonetic" dir="ltr" class="text-sm text-slate-400 mt-1.5"></div>
+            <button id="fc-speak-btn" type="button" class="surface-muted mt-5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors">
+              <span>🔊</span>
+              <span>استمع للنطق</span>
+            </button>
+            <span class="absolute bottom-4 text-xs text-slate-400">اضغط لقلب البطاقة ↻</span>
+          </div>
+
+          <!-- Back -->
+          <div class="accent-bg absolute inset-0 backface-hidden rotate-y-180 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-md">
+            <div class="text-xs uppercase tracking-wider opacity-80 mb-1.5">الترجمة</div>
+            <div id="fc-translation" class="text-2xl sm:text-3xl font-bold mb-3"></div>
+            <div id="fc-extra-info" dir="ltr" class="text-xs opacity-90 mb-2"></div>
+            <div id="fc-example" dir="ltr" class="text-sm bg-white/15 px-4 py-2.5 rounded-xl max-w-md"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SRS Rating Controls -->
+      <div class="surface-card bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+        <div class="text-xs text-center text-slate-500 text-muted">كيف كانت تذكّرك لهذه الكلمة؟ (سيتم جدولة المراجعة تلقائياً)</div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <button type="button" data-srs="1" class="srs-btn py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition-colors">
+            صعبة (بعد 1 يوم)
+          </button>
+          <button type="button" data-srs="3" class="srs-btn py-2.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-semibold transition-colors">
+            متوسطة (بعد 3 أيام)
+          </button>
+          <button type="button" data-srs="7" class="srs-btn py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition-colors">
+            سهلة (بعد 7 أيام)
+          </button>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button id="fc-prev" type="button" class="surface-muted px-4 py-2 rounded-xl bg-slate-100 text-xs font-medium hover:bg-slate-200 transition-colors">
+            → السابقة
+          </button>
+          <span id="fc-next-review-label" class="text-xs text-slate-500 text-muted"></span>
+          <button id="fc-next" type="button" class="surface-muted px-4 py-2 rounded-xl bg-slate-100 text-xs font-medium hover:bg-slate-200 transition-colors">
+            التالية ←
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUICK QUIZ -->
+    <section id="view-quiz" class="hidden max-w-2xl mx-auto space-y-6">
+      <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-bold text-base">اختبار سريع من كلماتك</h2>
+          <p class="text-xs text-slate-500 text-muted">اختبر حفظك عبر الاختيار من متعدد أو الإملاء الصوتي</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="quiz-filter" class="surface-input px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs">
+            <option value="all">جميع الكلمات</option>
+            <option value="learning">قيد التعلم فقط</option>
+            <option value="noun">الأسماء فقط (Noun)</option>
+            <option value="verb">الأفعال فقط (Verb)</option>
+            <option value="adj">الصفات فقط (Adj)</option>
+            <option value="adv">الظروف فقط (Adv)</option>
+            <option value="other">أخرى (Other)</option>
+          </select>
+          <button type="button" data-quiz-mode="mcq" class="quiz-mode-btn accent-bg px-3 py-1.5 rounded-xl text-xs font-medium">اختيار من متعدد</button>
+          <button type="button" data-quiz-mode="spelling" class="quiz-mode-btn surface-muted px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-medium">ترجمة وكتابة</button>
+          <button type="button" data-quiz-mode="dictation" class="quiz-mode-btn surface-muted px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-medium">🎧 استماع وكتابة</button>
+          <button type="button" data-quiz-mode="builder" class="quiz-mode-btn surface-muted px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-medium">🧩 بناء الجملة</button>
+        </div>
+      </div>
+
+      <div id="quiz-card-body" class="surface-card bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-5 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-medium gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
+            <span id="quiz-progress-label" class="surface-muted bg-slate-100 px-3 py-1 rounded-full">السؤال 1 من 1</span>
+            <span id="quiz-score-label" class="accent-soft-bg px-3 py-1 rounded-full">النتيجة: 0 / 0</span>
+          </div>
+          <span id="quiz-pos-label" class="text-slate-500 text-muted"></span>
+        </div>
+
+        <div class="text-center space-y-3 py-2">
+          <div id="quiz-prompt-hint" class="text-xs text-slate-500 text-muted">اختر الترجمة الصحيحة للكلمة:</div>
+          <div id="quiz-question-row" class="flex items-center justify-center gap-2">
+            <h3 id="quiz-question" dir="ltr" class="text-2xl sm:text-3xl font-bold"></h3>
+            <button id="quiz-speak-btn" type="button" class="surface-muted w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-sm">🔊</button>
+          </div>
+          <div id="quiz-dictation-controls" class="hidden flex flex-col items-center gap-3">
+            <div class="flex items-center gap-2">
+              <button id="quiz-listen-normal" type="button" class="accent-bg px-5 py-2.5 rounded-2xl text-sm font-semibold shadow-sm flex items-center gap-2 cursor-pointer">
+                <span>🔊</span>
+                <span>استمع للكلمة</span>
+              </button>
+              <button id="quiz-listen-slow" type="button" class="surface-muted px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-xs font-medium cursor-pointer" title="نطق بطيء">
+                🐢 بطيء
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="quiz-hint-btn" type="button" class="text-xs text-indigo-600 hover:underline cursor-pointer">💡 إظهار المعنى بالعربية</button>
+              <span id="quiz-hint-text" class="hidden text-xs font-medium px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sentence Builder Box -->
+        <div id="quiz-builder-box" class="hidden space-y-4">
+          <div id="builder-answer-tray" dir="ltr" class="surface-input min-h-[56px] p-3 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 flex flex-wrap gap-2 items-center justify-center"></div>
+          <div id="builder-word-bank" dir="ltr" class="flex flex-wrap gap-2 justify-center"></div>
+          <div class="flex gap-2">
+            <button id="builder-clear-btn" type="button" class="surface-muted px-4 py-2.5 rounded-xl bg-slate-100 text-xs font-medium cursor-pointer">مسح</button>
+            <button id="builder-check-btn" type="button" class="accent-bg flex-1 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">تحقق من الترتيب</button>
+          </div>
+        </div>
+
+        <!-- Multiple Choice Options -->
+        <div id="quiz-mcq-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- Spelling Input -->
+        <div id="quiz-spelling-box" class="hidden space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-500 text-muted">لوحة مفاتيح مدمجة تمنع اقتراحات الهاتف:</span>
+            <button id="toggle-vkb-btn" type="button" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 cursor-pointer">
+              ⌨️ إخفاء اللوحة المدمجة
+            </button>
+          </div>
+          <input id="quiz-spelling-input" type="text" dir="ltr" inputmode="none" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" data-ms-editor="false" placeholder="اكتب الكلمة بالإنجليزية هنا..."
+            class="surface-input w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-center text-base font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+
+          <!-- Built-in No-Suggestion QWERTY Keyboard -->
+          <div id="virtual-keyboard" dir="ltr" class="surface-muted bg-slate-100 p-2 rounded-2xl space-y-1.5 select-none">
+            <div class="grid grid-cols-10 gap-1">
+              <button type="button" data-key="q" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">q</button>
+              <button type="button" data-key="w" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">w</button>
+              <button type="button" data-key="e" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">e</button>
+              <button type="button" data-key="r" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">r</button>
+              <button type="button" data-key="t" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">t</button>
+              <button type="button" data-key="y" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">y</button>
+              <button type="button" data-key="u" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">u</button>
+              <button type="button" data-key="i" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">i</button>
+              <button type="button" data-key="o" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">o</button>
+              <button type="button" data-key="p" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">p</button>
+            </div>
+            <div class="grid grid-cols-9 gap-1 px-2 sm:px-4">
+              <button type="button" data-key="a" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">a</button>
+              <button type="button" data-key="s" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">s</button>
+              <button type="button" data-key="d" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">d</button>
+              <button type="button" data-key="f" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">f</button>
+              <button type="button" data-key="g" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">g</button>
+              <button type="button" data-key="h" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">h</button>
+              <button type="button" data-key="j" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">j</button>
+              <button type="button" data-key="k" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">k</button>
+              <button type="button" data-key="l" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">l</button>
+            </div>
+            <div class="grid grid-cols-10 gap-1">
+              <button type="button" data-key="z" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">z</button>
+              <button type="button" data-key="x" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">x</button>
+              <button type="button" data-key="c" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">c</button>
+              <button type="button" data-key="v" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">v</button>
+              <button type="button" data-key="b" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">b</button>
+              <button type="button" data-key="n" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">n</button>
+              <button type="button" data-key="m" class="vkb-key surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs sm:text-sm font-semibold active:scale-95">m</button>
+              <button type="button" data-key=" " class="vkb-key col-span-2 surface-card bg-white border border-slate-200 rounded-lg py-2 text-xs font-medium active:scale-95">مسافة</button>
+              <button type="button" data-key="BACKSPACE" class="vkb-key surface-card bg-rose-50 text-rose-600 border border-rose-200 rounded-lg py-2 text-xs sm:text-sm font-bold active:scale-95">⌫</button>
+            </div>
+          </div>
+
+          <button id="quiz-spelling-check" type="button" class="accent-bg w-full py-2.5 rounded-xl text-sm font-semibold">تحقق من الإجابة</button>
+        </div>
+
+        <div id="quiz-feedback" class="hidden text-center text-sm font-semibold py-2.5 px-4 rounded-xl"></div>
+
+        <button id="quiz-next-btn" type="button" class="surface-muted w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-medium transition-colors">
+          السؤال التالي ←
+        </button>
+      </div>
+
+      <!-- Quiz Completion Summary -->
+      <div id="quiz-summary" class="hidden surface-card bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 text-center space-y-5 shadow-sm">
+        <div class="text-4xl">🏆</div>
+        <div>
+          <h3 class="font-bold text-xl">انتهى الاختبار!</h3>
+          <p id="quiz-summary-sub" class="text-sm text-slate-500 text-muted mt-1"></p>
+        </div>
+        <div class="max-w-xs mx-auto space-y-2">
+          <div id="quiz-summary-percent" class="text-4xl font-extrabold text-indigo-600">100%</div>
+          <div class="w-full h-3 bg-slate-100 surface-muted rounded-full overflow-hidden">
+            <div id="quiz-summary-bar" class="accent-bg h-full rounded-full transition-all duration-500" style="width: 100%"></div>
+          </div>
+        </div>
+        <button id="quiz-restart-btn" type="button" class="accent-bg px-6 py-3 rounded-2xl text-sm font-semibold shadow-sm cursor-pointer">
+          🔄 إعادة الاختبار
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB: GRAMMAR SECTION -->
+    <section id="view-grammar" class="hidden space-y-6">
+      <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-bold text-lg">قسم القواعد والأفعال الشاذة</h2>
+          <p class="text-xs sm:text-sm text-slate-500 text-muted mt-1">تعلّم الأزمنة والتراكيب وتصريفات الأفعال الشاذة مع النطق الصوتي.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="surface-muted flex bg-slate-100 p-1 rounded-xl">
+            <button type="button" data-gr-subtab="rules" class="gr-subtab-btn accent-bg px-3 py-1.5 rounded-lg text-xs font-medium">القواعد</button>
+            <button type="button" data-gr-subtab="irregular" class="gr-subtab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600">الأفعال الشاذة</button>
+          </div>
+          <button id="toggle-add-grammar" type="button" class="accent-bg px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0 cursor-pointer">
+            + إضافة قاعدة
+          </button>
+        </div>
+      </div>
+
+      <!-- Add Custom Grammar Form (Collapsible) -->
+      <div id="add-grammar-panel" class="hidden surface-card bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-sm">
+        <h3 class="font-bold text-sm">إضافة قاعدة أو ملاحظة نحوية</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="gr-title" class="block text-xs font-medium text-slate-600 text-muted mb-1">اسم القاعدة *</label>
+            <input id="gr-title" type="text" placeholder="مثال: Used to / اعتاد على"
+              class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="gr-category" class="block text-xs font-medium text-slate-600 text-muted mb-1">التصنيف</label>
+            <select id="gr-category" class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="tenses">الأزمنة (Tenses)</option>
+              <option value="structures">التراكيب (Structures)</option>
+              <option value="custom">قواعدي الخاصة</option>
+            </select>
+          </div>
+          <div>
+            <label for="gr-formula" class="block text-xs font-medium text-slate-600 text-muted mb-1">التركيب / الصيغة (Formula) *</label>
+            <input id="gr-formula" type="text" dir="ltr" placeholder="Subject + used to + V1"
+              class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="gr-desc" class="block text-xs font-medium text-slate-600 text-muted mb-1">الشرح ومتى نستخدمها *</label>
+            <input id="gr-desc" type="text" placeholder="تُستخدم للتعبير عن عادة في الماضي لم تعد موجودة الآن."
+              class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="gr-example" class="block text-xs font-medium text-slate-600 text-muted mb-1">مثال بالإنجليزية *</label>
+            <input id="gr-example" type="text" dir="ltr" placeholder="I used to play football every day."
+              class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="gr-yesno" class="block text-xs font-medium text-slate-600 text-muted mb-1">تكوين السؤال (Yes/No Question)</label>
+            <input id="gr-yesno" type="text" dir="ltr" placeholder="Did + Subject + use to + V1?"
+              class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="gr-wh" class="block text-xs font-medium text-slate-600 text-muted mb-1">تكوين السؤال (Wh-Question)</label>
+            <input id="gr-wh" type="text" dir="ltr" placeholder="Wh-word + did + Subject + use to + V1?"
+              class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="gr-neg" class="block text-xs font-medium text-slate-600 text-muted mb-1">صيغة النفي (Negative)</label>
+            <input id="gr-neg" type="text" dir="ltr" placeholder="Subject + didn't use to + V1"
+              class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button id="save-grammar-btn" type="button" class="accent-bg px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">حفظ القاعدة</button>
+        </div>
+      </div>
+
+      <!-- Grammar Filter Bar -->
+      <div class="surface-card bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="flex flex-wrap gap-1.5" id="grammar-filters">
+          <button type="button" data-gr-filter="all" class="gr-filter-btn accent-bg px-3 py-1.5 rounded-xl text-xs font-medium">الكل</button>
+          <button type="button" data-gr-filter="tenses" class="gr-filter-btn surface-muted px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-medium">الأزمنة (Tenses)</button>
+          <button type="button" data-gr-filter="structures" class="gr-filter-btn surface-muted px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-medium">التراكيب (Structures)</button>
+          <button type="button" data-gr-filter="custom" class="gr-filter-btn surface-muted px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-medium">قواعدي الخاصة</button>
+        </div>
+        <input id="grammar-search" type="text" placeholder="ابحث في القواعد (مثال: Past, Passive)..."
+          class="surface-input sm:w-64 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+
+      <div id="grammar-rules-container" class="space-y-4">
+        <!-- Grammar Cards Grid -->
+        <div id="grammar-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Irregular Verbs Sub-view -->
+      <div id="grammar-irregular-container" class="hidden space-y-4">
+        <div class="surface-card bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <span class="text-xs font-semibold text-slate-600 text-muted">جدول الأفعال الشاذة (V1 / V2 / V3) — أضف أفعالك الخاصة أو احفظها في قاموسك:</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="irregular-search" type="text" dir="ltr" placeholder="Search verb (e.g. go, went, write)..."
+              class="surface-input flex-1 sm:w-56 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="toggle-add-irregular" type="button" class="accent-bg px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0 cursor-pointer">
+              + إضافة فعل شاذ
+            </button>
+          </div>
+        </div>
+
+        <!-- Add Irregular Verb Form (Collapsible) -->
+        <div id="add-irregular-panel" class="hidden surface-card bg-white border border-slate-200 rounded-2xl p-4 space-y-3 shadow-sm">
+          <h3 class="font-bold text-sm">إضافة فعل شاذ جديد إلى الجدول</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label for="irr-v1" class="block text-xs font-medium text-slate-600 text-muted mb-1">المصدر (V1) *</label>
+              <input id="irr-v1" type="text" dir="ltr" placeholder="e.g. drink"
+                class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="irr-v2" class="block text-xs font-medium text-slate-600 text-muted mb-1">الماضي (V2) *</label>
+              <input id="irr-v2" type="text" dir="ltr" placeholder="e.g. drank"
+                class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="irr-v3" class="block text-xs font-medium text-slate-600 text-muted mb-1">التصريف الثالث (V3) *</label>
+              <input id="irr-v3" type="text" dir="ltr" placeholder="e.g. drunk"
+                class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="irr-ar" class="block text-xs font-medium text-slate-600 text-muted mb-1">المعنى بالعربية *</label>
+              <input id="irr-ar" type="text" placeholder="مثال: يشرب"
+                class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button id="save-irregular-btn" type="button" class="accent-bg px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">حفظ الفعل الشاذ</button>
+          </div>
+        </div>
+        <div class="surface-card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-right">
+              <thead class="surface-muted bg-slate-50 border-b border-slate-200 text-slate-600">
+                <tr>
+                  <th class="py-3 px-4 font-semibold" dir="ltr">V1 (Base)</th>
+                  <th class="py-3 px-4 font-semibold" dir="ltr">V2 (Past)</th>
+                  <th class="py-3 px-4 font-semibold" dir="ltr">V3 (P.P.)</th>
+                  <th class="py-3 px-4 font-semibold">المعنى</th>
+                  <th class="py-3 px-4 font-semibold text-center">إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="irregular-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: READING & CONTEXT HIGHLIGHTER -->
+    <section id="view-reading" class="hidden space-y-5">
+      <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-bold text-lg">وضع القراءة السريعة (السياق)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 text-muted mt-1">ألصق أي نص إنجليزي أو استخدم النص التجريبي لتظليل كلمات قاموسك تلقائياً والضغط عليها لرؤية ترجمتها.</p>
+        </div>
+        <button id="reading-sample-btn" type="button" class="surface-muted px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-medium shrink-0 cursor-pointer">تحميل نص تجريبي</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="surface-card bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+          <label for="reading-input" class="block text-xs font-bold">النص الإنجليزي</label>
+          <textarea id="reading-input" rows="7" dir="ltr" placeholder="Paste any English paragraph here..."
+            class="surface-input w-full p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <button id="reading-analyze-btn" type="button" class="accent-bg w-full py-2.5 rounded-xl text-sm font-semibold cursor-pointer">تحليل وتظليل الكلمات</button>
+        </div>
+
+        <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold">النص التفاعلي (اضغط على الكلمات المظللة)</h3>
+            <span id="reading-match-count" class="accent-soft-bg text-[11px] font-semibold px-2.5 py-0.5 rounded-full">0 كلمة مطابقة</span>
+          </div>
+          <div id="reading-output" dir="ltr" class="text-sm sm:text-base leading-8 text-slate-700 min-h-[140px]"></div>
+          <div id="reading-word-popup" class="hidden surface-muted bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="rp-en" dir="ltr" class="font-bold text-base"></span>
+                <span id="rp-pos" class="text-[11px] px-2 py-0.5 rounded-md accent-soft-bg font-medium"></span>
+              </div>
+              <div id="rp-ar" class="text-sm mt-1"></div>
+            </div>
+            <button id="rp-speak" type="button" class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-sm shrink-0">🔊</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: IMPLEMENTED FEATURES OVERVIEW -->
+    <section id="view-ideas" class="hidden space-y-6">
+      <div class="surface-card bg-white border border-slate-200 rounded-2xl p-6">
+        <h2 class="font-bold text-lg">جميع المزايا المفعّلة في المنصة</h2>
+        <p class="text-sm text-slate-500 text-muted mt-1">تم دمج كافة المقترحات داخل الموقع لتعمل بشكل تفاعلي ومتكامل:</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">🔊</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium">مُفعّلة ✓</span>
+          </div>
+          <h3 class="font-bold text-sm">النطق الصوتي (US / UK)</h3>
+          <p class="text-xs text-slate-500 text-muted leading-relaxed">نطق فوري لكل كلمة مع زر تبديل اللكنة الأمريكية والبريطانية في الشريط العلوي.</p>
+        </div>
+
+        <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">🧠</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium">مُفعّلة ✓</span>
+          </div>
+          <h3 class="font-bold text-sm">التكرار المتباعد (SRS)</h3>
+          <p class="text-xs text-slate-500 text-muted leading-relaxed">جدولة المراجعة في تبويب «المراجعة (SRS)» حسب صعوبة الكلمة (يوم، 3 أيام، 7 أيام).</p>
+        </div>
+
+        <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">📝</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium">مُفعّلة ✓</span>
+          </div>
+          <h3 class="font-bold text-sm">اختبار سريع (Quiz & Spelling)</h3>
+          <p class="text-xs text-slate-500 text-muted leading-relaxed">اختبار اختيار من متعدد واختبار إملاء صوتي مولّد تلقائياً من كلماتك المحفوظة.</p>
+        </div>
+
+        <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">🏷️</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium">مُفعّلة ✓</span>
+          </div>
+          <h3 class="font-bold text-sm">الوسوم والمواضيع (Tags)</h3>
+          <p class="text-xs text-slate-500 text-muted leading-relaxed">تصنيف الكلمات حسب المجال (عمل، سفر، تقنية، محادثة، أكاديمي) مع فلتر مخصص.</p>
+        </div>
+
+        <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">🔗</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium">مُفعّلة ✓</span>
+          </div>
+          <h3 class="font-bold text-sm">تصريف الأفعال والمترادفات</h3>
+          <p class="text-xs text-slate-500 text-muted leading-relaxed">حقول V2/V3 تظهر تلقائياً عند اختيار «فعل»، مع حقول للمترادفات والأضداد.</p>
+        </div>
+
+        <div class="surface-card bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">📤</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium">مُفعّلة ✓</span>
+          </div>
+          <h3 class="font-bold text-sm">استيراد وتصدير CSV</h3>
+          <p class="text-xs text-slate-500 text-muted leading-relaxed">تصدير قاموسك كملف CSV متوافق مع Excel، أو استيراد قائمة كلمات بضغطة زر.</p>
+        </div>
+      </div>
+    </section>
+
+  <!-- Edit Modal (Word or Grammar) -->
+  <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-5 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="edit-modal-title" class="font-bold text-base">تعديل</h3>
+        <button id="close-edit-modal" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center">✕</button>
+      </div>
+      <div id="edit-modal-fields" class="space-y-3"></div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button id="cancel-edit-btn" type="button" class="surface-muted px-4 py-2 rounded-xl bg-slate-100 text-xs font-medium">إلغاء</button>
+        <button id="save-edit-btn" type="button" class="accent-bg px-5 py-2 rounded-xl text-xs font-semibold">حفظ التعديلات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Goal Modal -->
+  <div id="goal-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card bg-white border border-slate-200 rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-xl">
+      <h3 class="font-bold text-base">تحديد الهدف اليومي</h3>
+      <div>
+        <label for="goal-input" class="block text-xs text-slate-500 text-muted mb-1.5">عدد الأنشطة اليومية المطلوبة:</label>
+        <input id="goal-input" type="number" min="1" max="100" value="10"
+          class="surface-input w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="close-goal-modal" type="button" class="surface-muted px-4 py-2 rounded-xl bg-slate-100 text-xs font-medium">إلغاء</button>
+        <button id="save-goal-btn" type="button" class="accent-bg px-4 py-2 rounded-xl text-xs font-semibold">حفظ</button>
+      </div>
+    </div>
+  </div>
+  </main>
+
+  <script>
+    const POS_META = {
+      noun: { label: 'اسم', en: 'Noun', badge: 'bg-blue-50 text-blue-700 border-blue-200', activeBg: 'bg-blue-600 text-white border-blue-600' },
+      verb: { label: 'فعل', en: 'Verb', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', activeBg: 'bg-emerald-600 text-white border-emerald-600' },
+      adj:  { label: 'صفة', en: 'Adj',  badge: 'bg-purple-50 text-purple-700 border-purple-200', activeBg: 'bg-purple-600 text-white border-purple-600' },
+      adv:  { label: 'ظرف', en: 'Adv',  badge: 'bg-amber-50 text-amber-700 border-amber-200', activeBg: 'bg-amber-600 text-white border-amber-600' },
+      other:{ label: 'أخرى', en: 'Other',badge: 'bg-rose-50 text-rose-700 border-rose-200', activeBg: 'bg-rose-600 text-white border-rose-600' }
+    };
+
+    const DAY_MS = 86400000;
+    const NOW = Date.now();
+
+    const INITIAL_WORDS = [
+      { id: 'w1', en: 'Resilient', ar: 'مرن / قادر على التعافي سريعاً', pos: 'adj', tag: 'عمل', phonetic: '/rɪˈzɪl.jənt/', example: 'She remained resilient despite the setbacks.', syn: 'flexible, tough', ant: 'fragile', v2: '', v3: '', mastered: false, favorite: true, nextReview: NOW - 1000, createdAt: 1700000005 },
+      { id: 'w2', en: 'Collaborate', ar: 'يتعاون', pos: 'verb', tag: 'عمل', phonetic: '/kəˈlæb.ə.reɪt/', example: 'Our teams collaborate closely on new designs.', syn: 'cooperate, team up', ant: 'compete', v2: 'collaborated', v3: 'collaborated', mastered: true, favorite: false, nextReview: NOW + 5 * DAY_MS, createdAt: 1700000004 },
+      { id: 'w3', en: 'Breakthrough', ar: 'إنجاز / اختراق علمي', pos: 'noun', tag: 'تقنية', phonetic: '/ˈbreɪk.θruː/', example: 'Scientists announced a major breakthrough.', syn: 'discovery, advance', ant: 'setback', v2: '', v3: '', mastered: false, favorite: true, nextReview: NOW - 1000, createdAt: 1700000003 },
+      { id: 'w4', en: 'Effortlessly', ar: 'بسلاسة / دون جهد', pos: 'adv', tag: 'محادثة', phonetic: '/ˈef.ət.ləs.li/', example: 'He switched between languages effortlessly.', syn: 'easily, smoothly', ant: 'arduously', v2: '', v3: '', mastered: true, favorite: false, nextReview: NOW + 3 * DAY_MS, createdAt: 1700000002 },
+      { id: 'w5', en: 'Break the ice', ar: 'يكسر الجمود', pos: 'other', tag: 'محادثة', phonetic: '/breɪk ði aɪs/', example: 'A warm smile helps break the ice in meetings.', syn: 'warm up', ant: '', v2: '', v3: '', mastered: false, favorite: false, nextReview: NOW - 1000, createdAt: 1700000001 }
+    ];
+
+    let state = {
+      words: [],
+      selectedPosForForm: 'noun',
+      activePosFilter: 'all',
+      tagFilter: 'all',
+      statusFilter: 'all',
+      sortBy: 'newest',
+      searchQuery: '',
+      activeTab: 'dictionary',
+      flashcardIndex: 0,
+      flashcardFilter: 'all',
+      flashcardFlipped: false,
+      darkMode: false,
+      accent: 'indigo',
+      voiceLang: 'en-US',
+      quizMode: 'mcq',
+      quizFilter: 'all',
+      quizCurrent: null,
+      quizAnswered: false,
+      quizQueue: [],
+      quizIndex: 0,
+      quizScore: 0,
+      quizTotal: 0,
+      useVirtualKeyboard: true,
+      grammarRules: [],
+      grammarFilter: 'all',
+      grammarSearch: '',
+      grammarSubTab: 'rules',
+      irregularSearch: '',
+      irregularVerbs: [],
+      builderTarget: null,
+      builderChosen: [],
+      builderPool: [],
+      editTarget: null,
+      progress: { date: new Date().toISOString().slice(0, 10), count: 0, goal: 10, streak: 1 }
+    };
+
+    const IRREGULAR_VERBS = [
+      { v1: 'go', v2: 'went', v3: 'gone', ar: 'يذهب' },
+      { v1: 'eat', v2: 'ate', v3: 'eaten', ar: 'يأكل' },
+      { v1: 'write', v2: 'wrote', v3: 'written', ar: 'يكتب' },
+      { v1: 'speak', v2: 'spoke', v3: 'spoken', ar: 'يتحدث' },
+      { v1: 'take', v2: 'took', v3: 'taken', ar: 'يأخذ' },
+      { v1: 'see', v2: 'saw', v3: 'seen', ar: 'يرى' },
+      { v1: 'give', v2: 'gave', v3: 'given', ar: 'يعطي' },
+      { v1: 'make', v2: 'made', v3: 'made', ar: 'يصنع / يجعل' },
+      { v1: 'know', v2: 'knew', v3: 'known', ar: 'يعرف' },
+      { v1: 'think', v2: 'thought', v3: 'thought', ar: 'يفكر / يعتقد' },
+      { v1: 'buy', v2: 'bought', v3: 'bought', ar: 'يشتري' },
+      { v1: 'bring', v2: 'brought', v3: 'brought', ar: 'يحضر' },
+      { v1: 'come', v2: 'came', v3: 'come', ar: 'يأتي' },
+      { v1: 'find', v2: 'found', v3: 'found', ar: 'يجد' },
+      { v1: 'get', v2: 'got', v3: 'gotten', ar: 'يحصل على' },
+      { v1: 'have', v2: 'had', v3: 'had', ar: 'يملك / يتناول' },
+      { v1: 'keep', v2: 'kept', v3: 'kept', ar: 'يحفظ' },
+      { v1: 'leave', v2: 'left', v3: 'left', ar: 'يغادر / يترك' },
+      { v1: 'meet', v2: 'met', v3: 'met', ar: 'يقابل' },
+      { v1: 'run', v2: 'ran', v3: 'run', ar: 'يركض' },
+      { v1: 'say', v2: 'said', v3: 'said', ar: 'يقول' },
+      { v1: 'send', v2: 'sent', v3: 'sent', ar: 'يرسل' },
+      { v1: 'understand', v2: 'understood', v3: 'understood', ar: 'يفهم' },
+      { v1: 'break', v2: 'broke', v3: 'broken', ar: 'يكسر' },
+      { v1: 'choose', v2: 'chose', v3: 'chosen', ar: 'يختار' }
+    ];
+
+    const BUILDER_SENTENCES = [
+      { en: 'Where did you go yesterday?', ar: 'أين ذهبت أمس؟', label: 'Wh-Question (Past)' },
+      { en: 'Did she finish her project?', ar: 'هل أنهت مشروعها؟', label: 'Yes/No Question' },
+      { en: 'She remained resilient under pressure.', ar: 'بقيت مرنة تحت الضغط.', label: 'Simple Past' },
+      { en: 'They are studying English right now.', ar: 'هم يدرسون الإنجليزية الآن.', label: 'Present Continuous' },
+      { en: 'If you study hard you will succeed.', ar: 'إذا درست بجد ستنجح.', label: 'First Conditional' },
+      { en: 'I have already finished my work.', ar: 'لقد أنهيت عملي بالفعل.', label: 'Present Perfect' }
+    ];
+
+    const INITIAL_GRAMMAR = [
+      { id: 'g_yn', title: 'Yes / No Questions (السؤال بنعم أو لا)', category: 'structures', formula: 'Auxiliary (Do/Does/Did/Is/Are/Will/Have) + Subject + Main Verb?', neg: 'Answer: Yes, S + Aux. / No, S + Aux + not.', yesNoQ: 'Did you finish? / Are you ready? / Have you eaten?', whQ: 'بدون أداة استفهام — يبدأ مباشرة بالفعل المساعد', desc: 'يُستخدم للسؤال الذي تكون إجابته نعم (Yes) أو لا (No)، بتقديم الفعل المساعد على الفاعل.', keywords: 'Do, Does, Did, Am, Is, Are, Was, Were, Will, Have, Can', example: 'Did you watch the movie last night?', mastered: false },
+      { id: 'g_wh', title: 'Wh-Questions (السؤال بأداة استفهام)', category: 'structures', formula: 'Wh-word + Auxiliary Verb + Subject + Main Verb?', neg: 'أدوات الاستفهام: Who, What, Where, When, Why, Which, How', yesNoQ: 'Wh-word + do/does/did + S + V1?', whQ: 'Where did you go? / Why are you late? / How does it work?', desc: 'يُستخدم لطلب معلومة محددة (مكان، زمان، سبب، شخص، طريقة) بوضع أداة الاستفهام في بداية السؤال.', keywords: 'What, Where, When, Why, Who, How, How many, How much', example: 'Where did you go yesterday?', mastered: false },
+      { id: 'g1', title: 'Simple Past (الماضي البسيط)', category: 'tenses', formula: 'Subject + V2 (or Verb + -ed)', neg: "didn't + V1", yesNoQ: 'Did + Subject + V1?', whQ: 'Wh-word + did + Subject + V1?', desc: 'يُستخدم للتعبير عن حدث بدأ وانتهى في وقت محدد في الماضي.', keywords: 'yesterday, last week, ago, in 2020', example: 'I visited my friend yesterday.', mastered: false },
+      { id: 'g2', title: 'Present Simple (المضارع البسيط)', category: 'tenses', formula: 'Subject + V1 (+ s/es with he/she/it)', neg: "don't / doesn't + V1", yesNoQ: 'Do / Does + Subject + V1?', whQ: 'Wh-word + do / does + Subject + V1?', desc: 'يُستخدم للعادات اليومية، الحقائق العامة، والمواعيد الثابتة.', keywords: 'always, usually, often, every day', example: 'She drinks coffee every morning.', mastered: true },
+      { id: 'g3', title: 'Present Continuous (المضارع المستمر)', category: 'tenses', formula: 'Subject + am / is / are + V-ing', neg: 'am/is/are + not + V-ing', yesNoQ: 'Am / Is / Are + Subject + V-ing?', whQ: 'Wh-word + am / is / are + Subject + V-ing?', desc: 'يُستخدم لوصف حدث يقع الآن في لحظة الكلام أو خطط قريبة.', keywords: 'now, at the moment, look!, listen!', example: 'They are studying English right now.', mastered: false },
+      { id: 'g4', title: 'Past Continuous (الماضي المستمر)', category: 'tenses', formula: 'Subject + was / were + V-ing', neg: "wasn't / weren't + V-ing", yesNoQ: 'Was / Were + Subject + V-ing?', whQ: 'Wh-word + was / were + Subject + V-ing?', desc: 'يُستخدم لوصف حدث كان مستمراً في وقت معين بالماضي أو قاطعه حدث آخر.', keywords: 'while, when, at 8 PM yesterday', example: 'I was reading when the phone rang.', mastered: false },
+      { id: 'g5', title: 'Present Perfect (المضارع التام)', category: 'tenses', formula: 'Subject + have / has + V3', neg: "haven't / hasn't + V3", yesNoQ: 'Have / Has + Subject + V3?', whQ: 'Wh-word + have / has + Subject + V3?', desc: 'يربط الماضي بالحاضر: حدث وقع في الماضي ولا يزال أثره أو نتيجته في الحاضر.', keywords: 'already, just, yet, since, for, ever', example: 'I have already finished my homework.', mastered: false },
+      { id: 'g6', title: 'Future Simple (المستقبل البسيط)', category: 'tenses', formula: 'Subject + will + V1', neg: "won't + V1", yesNoQ: 'Will + Subject + V1?', whQ: 'Wh-word + will + Subject + V1?', desc: 'يُستخدم للقرارات السريعة، الوعود، والتوقعات المستقبلية.', keywords: 'tomorrow, next year, soon, I think', example: 'We will travel to London next month.', mastered: false },
+      { id: 'g7', title: 'First Conditional (الشرطية الأولى)', category: 'structures', formula: 'If + Present Simple, Subject + will + V1', neg: "If + don't/doesn't..., won't...", yesNoQ: 'Will + S + V1 + if + Present Simple?', whQ: 'What will happen if + Present Simple?', desc: 'تُستخدم للتعبير عن موقف محتمل الحدوث في المستقبل ونتيجته المتوقعة.', keywords: 'if, unless', example: 'If you study hard, you will pass the exam.', mastered: false },
+      { id: 'g8', title: 'Passive Voice (المبني للمجهول)', category: 'structures', formula: 'Object + be (am/is/are/was/were) + V3', neg: 'Object + be + not + V3', yesNoQ: 'Be + Object + V3?', whQ: 'Wh-word + be + Object + V3?', desc: 'يُستخدم عندما يكون التركيز على الحدث أو المفعول به وليس على الفاعل.', keywords: 'by (optional)', example: 'This book was written in 1995.', mastered: false }
+    ];
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('lexiflow_words_v2');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.words = parsed;
+            return;
+          }
+        }
+      } catch (e) {}
+      state.words = INITIAL_WORDS.map(w => ({ ...w }));
+    }
+    function loadGrammar() {
+      try {
+        const gSaved = localStorage.getItem('lexiflow_grammar_v2');
+        if (gSaved) {
+          const parsed = JSON.parse(gSaved);
+          if (Array.isArray(parsed) && parsed.length > 0) { state.grammarRules = parsed; return; }
+        }
+      } catch (e) {}
+      state.grammarRules = INITIAL_GRAMMAR.map(g => ({ ...g }));
+    }
+    function saveGrammar() {
+      try { localStorage.setItem('lexiflow_grammar_v2', JSON.stringify(state.grammarRules)); } catch (e) {}
+    }
+    function loadIrregular() {
+      try {
+        const saved = localStorage.getItem('lexiflow_irregular_v1');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) { state.irregularVerbs = parsed; return; }
+        }
+      } catch (e) {}
+      state.irregularVerbs = IRREGULAR_VERBS.map((v, i) => ({ id: 'irr_' + i, ...v }));
+    }
+    function saveIrregular() {
+      try { localStorage.setItem('lexiflow_irregular_v1', JSON.stringify(state.irregularVerbs)); } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('lexiflow_words_v2', JSON.stringify(state.words));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = 'bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg transition-opacity duration-300';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2200);
+    }
+
+    function speakWord(text, rate = 0.95) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = state.voiceLang;
+        utter.rate = rate;
+        window.speechSynthesis.speak(utter);
+      } else {
+        showToast('المتصفح لا يدعم النطق الصوتي');
+      }
+    }
+
+    function isDue(word) {
+      return !word.nextReview || word.nextReview <= Date.now();
+    }
+
+    function getFilteredWords() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.words
+        .filter(w => {
+          if (state.activePosFilter !== 'all' && w.pos !== state.activePosFilter) return false;
+          if (state.tagFilter !== 'all' && (w.tag || 'عام') !== state.tagFilter) return false;
+          if (state.statusFilter === 'mastered' && !w.mastered) return false;
+          if (state.statusFilter === 'learning' && w.mastered) return false;
+          if (state.statusFilter === 'favorite' && !w.favorite) return false;
+          if (state.statusFilter === 'due' && !isDue(w)) return false;
+          if (q) {
+            const hay = `${w.en} ${w.ar} ${w.syn || ''} ${w.tag || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          if (state.sortBy === 'alpha') return a.en.localeCompare(b.en);
+          return b.createdAt - a.createdAt;
+        });
+    }
+
+    function renderStats() {
+      const total = state.words.length;
+      const mastered = state.words.filter(w => w.mastered).length;
+      const learning = total - mastered;
+      const due = state.words.filter(w => isDue(w)).length;
+      const favorites = state.words.filter(w => w.favorite).length;
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-mastered').textContent = mastered;
+      document.getElementById('stat-learning').textContent = learning;
+      document.getElementById('stat-due').textContent = due;
+      document.getElementById('stat-favorites').textContent = favorites;
+    }
+
+    function renderFilterChips() {
+      const container = document.getElementById('filter-chips');
+      const counts = { all: state.words.length, noun: 0, verb: 0, adj: 0, adv: 0, other: 0 };
+      state.words.forEach(w => { if (counts[w.pos] !== undefined) counts[w.pos]++; });
+
+      const chips = [
+        { key: 'all', label: 'الكل' },
+        { key: 'noun', label: 'اسم' },
+        { key: 'verb', label: 'فعل' },
+        { key: 'adj', label: 'صفة' },
+        { key: 'adv', label: 'ظرف' },
+        { key: 'other', label: 'أخرى' }
+      ];
+
+      container.innerHTML = chips.map(c => {
+        const active = state.activePosFilter === c.key;
+        const cls = active
+          ? 'accent-bg border-transparent'
+          : 'surface-input bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+        return `<button type="button" data-filter-pos="${c.key}" class="px-2.5 py-1 rounded-xl text-xs font-medium border transition-colors flex items-center gap-1 ${cls}">
+          <span>${c.label}</span>
+          <span class="px-1.5 py-0.5 rounded-md text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-slate-200/70 text-slate-600'}">${counts[c.key]}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function renderWordsList() {
+      const list = document.getElementById('words-list');
+      const empty = document.getElementById('empty-state');
+      const filtered = getFilteredWords();
+
+      if (filtered.length === 0) {
+        list.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      list.innerHTML = filtered.map(w => {
+        const meta = POS_META[w.pos] || POS_META.other;
+        const hasVerbForms = w.pos === 'verb' && (w.v2 || w.v3);
+        const hasSynAnt = w.syn || w.ant;
+        return `
+        <article data-id="${w.id}" class="surface-card bg-white border ${w.mastered ? 'border-emerald-300' : 'border-slate-200'} rounded-2xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 dir="ltr" class="font-bold text-lg truncate">${escapeHtml(w.en)}</h3>
+                  <button type="button" data-action="speak" data-word="${escapeHtml(w.en)}" title="استماع للنطق" class="surface-muted w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-100 text-xs flex items-center justify-center transition-colors">🔊</button>
+                </div>
+                ${w.phonetic ? `<div dir="ltr" class="text-xs text-slate-400 mt-0.5">${escapeHtml(w.phonetic)}</div>` : ''}
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="px-2 py-0.5 rounded-lg text-[10px] font-medium bg-slate-100 text-slate-600 surface-muted">#${escapeHtml(w.tag || 'عام')}</span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${meta.badge}">${meta.label}</span>
+              </div>
+            </div>
+
+            <p class="text-sm font-medium mt-2">${escapeHtml(w.ar)}</p>
+
+            ${hasVerbForms ? `<div dir="ltr" class="mt-2 text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1 inline-block">V2: <b>${escapeHtml(w.v2 || '—')}</b> · V3: <b>${escapeHtml(w.v3 || '—')}</b></div>` : ''}
+
+            ${hasSynAnt ? `<div dir="ltr" class="mt-2 flex flex-wrap gap-2 text-[11px] text-slate-500 text-muted">
+              ${w.syn ? `<span><b>Syn:</b> ${escapeHtml(w.syn)}</span>` : ''}
+              ${w.ant ? `<span><b>Ant:</b> ${escapeHtml(w.ant)}</span>` : ''}
+            </div>` : ''}
+
+            ${w.example ? `<p dir="ltr" class="surface-muted text-xs text-slate-500 bg-slate-50 rounded-xl px-3 py-2 mt-2.5 leading-relaxed">"${escapeHtml(w.example)}"</p>` : ''}
+          </div>
+
+          <div class="flex items-center justify-between pt-2.5 border-t border-slate-100">
+            <button type="button" data-action="toggle-mastered" data-id="${w.id}" class="text-xs font-medium px-2.5 py-1.5 rounded-lg transition-colors ${w.mastered ? 'bg-emerald-50 text-emerald-700' : 'surface-muted bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+              ${w.mastered ? '✓ تم الإتقان' : '○ قيد التعلم'}
+            </button>
+            <div class="flex items-center gap-1">
+              <button type="button" data-action="edit" data-id="${w.id}" title="تعديل الكلمة" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-xs transition-colors">✏️</button>
+              <button type="button" data-action="toggle-fav" data-id="${w.id}" title="مفضلة" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-sm transition-colors">
+                ${w.favorite ? '⭐' : '☆'}
+              </button>
+              <button type="button" data-action="delete" data-id="${w.id}" title="حذف الكلمة" class="w-8 h-8 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 flex items-center justify-center text-sm transition-colors">
+                🗑️
+              </button>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function getFlashcardDeck() {
+      return state.words.filter(w => {
+        if (state.flashcardFilter === 'all') return true;
+        if (state.flashcardFilter === 'due') return isDue(w);
+        if (state.flashcardFilter === 'learning') return !w.mastered;
+        return w.pos === state.flashcardFilter;
+      });
+    }
+
+    function renderFlashcard() {
+      const deck = getFlashcardDeck();
+      const counter = document.getElementById('flashcard-counter');
+      const inner = document.getElementById('flashcard-inner');
+      inner.classList.toggle('rotate-y-180', state.flashcardFlipped);
+
+      if (deck.length === 0) {
+        counter.textContent = '0 / 0';
+        document.getElementById('fc-word').textContent = 'لا توجد بطاقات في هذا التصنيف';
+        document.getElementById('fc-phonetic').textContent = '';
+        document.getElementById('fc-translation').textContent = 'أحسنت! لا توجد كلمات مستحقة حالياً';
+        document.getElementById('fc-extra-info').textContent = '';
+        document.getElementById('fc-example').textContent = '';
+        document.getElementById('fc-pos-badge').textContent = '';
+        document.getElementById('fc-next-review-label').textContent = '';
+        return;
+      }
+
+      if (state.flashcardIndex >= deck.length) state.flashcardIndex = 0;
+      if (state.flashcardIndex < 0) state.flashcardIndex = deck.length - 1;
+
+      const card = deck[state.flashcardIndex];
+      const meta = POS_META[card.pos] || POS_META.other;
+      counter.textContent = `${state.flashcardIndex + 1} / ${deck.length}`;
+      const badgeEl = document.getElementById('fc-pos-badge');
+      badgeEl.className = `px-3 py-1 rounded-full text-xs font-medium mb-3 border ${meta.badge}`;
+      badgeEl.textContent = `${meta.label} (${meta.en}) · #${card.tag || 'عام'}`;
+      document.getElementById('fc-word').textContent = card.en;
+      document.getElementById('fc-phonetic').textContent = card.phonetic || '';
+      document.getElementById('fc-translation').textContent = card.ar;
+
+      const extras = [];
+      if (card.v2 || card.v3) extras.push(`V2: ${card.v2 || '-'} | V3: ${card.v3 || '-'}`);
+      if (card.syn) extras.push(`Syn: ${card.syn}`);
+      document.getElementById('fc-extra-info').textContent = extras.join('  •  ');
+      document.getElementById('fc-example').textContent = card.example || 'لا يوجد مثال مضاف';
+
+      const dueText = isDue(card)
+        ? 'مستحقة للمراجعة الآن'
+        : `المراجعة القادمة خلال ${Math.max(1, Math.ceil((card.nextReview - Date.now()) / DAY_MS))} يوم`;
+      document.getElementById('fc-next-review-label').textContent = dueText;
+    }
+
+    // Quiz Logic
+    function getQuizPool() {
+      return state.words.filter(w => {
+        if (state.quizFilter === 'all') return true;
+        if (state.quizFilter === 'learning') return !w.mastered;
+        return w.pos === state.quizFilter;
+      });
+    }
+
+    function startQuizSession() {
+      state.quizQueue = state.quizMode === 'builder' ? [...BUILDER_SENTENCES] : [...getQuizPool()];
+      state.quizIndex = 0;
+      state.quizScore = 0;
+      state.quizTotal = 0;
+      document.getElementById('quiz-summary').classList.add('hidden');
+      document.getElementById('quiz-card-body').classList.remove('hidden');
+      loadCurrentQuestion();
+    }
+
+    function showQuizSummary() {
+      document.getElementById('quiz-card-body').classList.add('hidden');
+      document.getElementById('quiz-summary').classList.remove('hidden');
+      const total = Math.max(1, state.quizQueue.length);
+      const pct = Math.round((state.quizScore / total) * 100);
+      document.getElementById('quiz-summary-percent').textContent = `${pct}%`;
+      document.getElementById('quiz-summary-bar').style.width = `${pct}%`;
+      document.getElementById('quiz-summary-sub').textContent = `أجبت بشكل صحيح على ${state.quizScore} من أصل ${state.quizQueue.length}`;
+    }
+
+    function loadCurrentQuestion() {
+      const pool = state.quizQueue;
+      const mcqBox = document.getElementById('quiz-mcq-options');
+      const spellBox = document.getElementById('quiz-spelling-box');
+      const builderBox = document.getElementById('quiz-builder-box');
+      const qRow = document.getElementById('quiz-question-row');
+      const dictControls = document.getElementById('quiz-dictation-controls');
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.add('hidden');
+
+      if (state.quizMode !== 'builder' && (pool.length === 0 || (state.quizMode === 'mcq' && state.words.length < 2))) {
+        qRow.classList.remove('hidden');
+        dictControls.classList.add('hidden');
+        spellBox.classList.add('hidden');
+        builderBox.classList.add('hidden');
+        mcqBox.innerHTML = '';
+        document.getElementById('quiz-progress-label').textContent = '0 / 0';
+        document.getElementById('quiz-question').textContent = pool.length === 0 ? 'لا توجد كلمات في هذا التصنيف' : 'أضف كلمتين على الأقل للاختبار';
+        return;
+      }
+
+      if (state.quizIndex >= pool.length) {
+        showQuizSummary();
+        return;
+      }
+
+      state.quizAnswered = false;
+      document.getElementById('quiz-progress-label').textContent = `السؤال ${state.quizIndex + 1} من ${pool.length}`;
+      document.getElementById('quiz-score-label').textContent = `النتيجة: ${state.quizScore} / ${state.quizTotal}`;
+      document.getElementById('quiz-next-btn').textContent = state.quizIndex === pool.length - 1 ? 'عرض النتيجة النهائية ←' : 'السؤال التالي ←';
+
+      if (state.quizMode === 'builder') {
+        const item = pool[state.quizIndex];
+        state.builderTarget = item;
+        document.getElementById('quiz-prompt-hint').textContent = 'رتّب الكلمات لتكوين الجملة الإنجليزية الصحيحة:';
+        document.getElementById('quiz-pos-label').textContent = item.label;
+        document.getElementById('quiz-question').textContent = item.ar;
+        qRow.classList.remove('hidden');
+        dictControls.classList.add('hidden');
+        mcqBox.classList.add('hidden');
+        spellBox.classList.add('hidden');
+        builderBox.classList.remove('hidden');
+        const words = item.en.split(' ');
+        state.builderChosen = [];
+        state.builderPool = words.map((w, i) => ({ id: i, text: w })).sort(() => 0.5 - Math.random());
+        renderBuilder();
+        return;
+      }
+
+      const target = pool[state.quizIndex];
+      state.quizCurrent = target;
+      const meta = POS_META[target.pos] || POS_META.other;
+      document.getElementById('quiz-pos-label').textContent = `${meta.label} (${meta.en})`;
+      const hintText = document.getElementById('quiz-hint-text');
+      hintText.classList.add('hidden');
+      hintText.textContent = target.ar;
+
+      if (state.quizMode === 'mcq') {
+        document.getElementById('quiz-prompt-hint').textContent = 'اختر الترجمة الصحيحة للكلمة:';
+        document.getElementById('quiz-question').textContent = target.en;
+        qRow.classList.remove('hidden');
+        dictControls.classList.add('hidden');
+        mcqBox.classList.remove('hidden');
+        spellBox.classList.add('hidden');
+        builderBox.classList.add('hidden');
+
+        const distractors = state.words.filter(w => w.id !== target.id).sort(() => 0.5 - Math.random()).slice(0, 3);
+        const options = [target, ...distractors].sort(() => 0.5 - Math.random());
+
+        mcqBox.innerHTML = options.map(opt => `
+          <button type="button" data-quiz-choice="${opt.id}" class="surface-input quiz-opt-btn p-3.5 rounded-2xl border border-slate-200 bg-slate-50 hover:border-indigo-400 text-sm font-medium transition-all text-center">
+            ${escapeHtml(opt.ar)}
+          </button>
+        `).join('');
+      } else if (state.quizMode === 'spelling') {
+        document.getElementById('quiz-prompt-hint').textContent = 'اكتب الكلمة الإنجليزية المطابقة للمعنى:';
+        document.getElementById('quiz-question').textContent = target.ar;
+        qRow.classList.remove('hidden');
+        dictControls.classList.add('hidden');
+        mcqBox.classList.add('hidden');
+        spellBox.classList.remove('hidden');
+        builderBox.classList.add('hidden');
+        document.getElementById('quiz-spelling-input').value = '';
+      } else {
+        document.getElementById('quiz-prompt-hint').textContent = 'استمع إلى الكلمة ثم حاول كتابتها بالإنجليزية:';
+        qRow.classList.add('hidden');
+        dictControls.classList.remove('hidden');
+        mcqBox.classList.add('hidden');
+        spellBox.classList.remove('hidden');
+        builderBox.classList.add('hidden');
+        document.getElementById('quiz-spelling-input').value = '';
+        speakWord(target.en, 0.9);
+      }
+    }
+
+    function showQuizFeedback(correct, message) {
+      const fb = document.getElementById('quiz-feedback');
+      fb.textContent = message;
+      fb.className = correct
+        ? 'text-center text-sm font-semibold py-2.5 px-4 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200'
+        : 'text-center text-sm font-semibold py-2.5 px-4 rounded-xl bg-rose-50 text-rose-700 border border-rose-200';
+      fb.classList.remove('hidden');
+      document.getElementById('quiz-score-label').textContent = `النتيجة: ${state.quizScore} / ${state.quizTotal}`;
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const isCurrent = b.dataset.tab === tab;
+        b.className = isCurrent
+          ? 'tab-btn whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-indigo-600 shadow-sm'
+          : 'tab-btn whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900';
+      });
+      document.getElementById('view-dictionary').classList.toggle('hidden', tab !== 'dictionary');
+      document.getElementById('view-flashcards').classList.toggle('hidden', tab !== 'flashcards');
+      document.getElementById('view-quiz').classList.toggle('hidden', tab !== 'quiz');
+      document.getElementById('view-grammar').classList.toggle('hidden', tab !== 'grammar');
+      document.getElementById('view-reading').classList.toggle('hidden', tab !== 'reading');
+      document.getElementById('view-ideas').classList.toggle('hidden', tab !== 'ideas');
+      if (tab === 'quiz') startQuizSession();
+    }
+
+    function addWord() {
+      const enEl = document.getElementById('input-en');
+      const arEl = document.getElementById('input-ar');
+      const errEl = document.getElementById('form-error');
+      const en = enEl.value.trim();
+      const ar = arEl.value.trim();
+
+      if (!en || !ar) {
+        errEl.textContent = 'يرجى إدخال الكلمة بالإنجليزية والترجمة بالعربية.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      const newWord = {
+        id: 'w_' + Date.now(),
+        en,
+        ar,
+        pos: state.selectedPosForForm,
+        tag: document.getElementById('input-tag').value,
+        v2: document.getElementById('input-v2').value.trim(),
+        v3: document.getElementById('input-v3').value.trim(),
+        phonetic: document.getElementById('input-phonetic').value.trim(),
+        example: document.getElementById('input-example').value.trim(),
+        syn: document.getElementById('input-syn').value.trim(),
+        ant: document.getElementById('input-ant').value.trim(),
+        mastered: false,
+        favorite: false,
+        nextReview: Date.now(),
+        createdAt: Math.floor(Date.now() / 1000)
+      };
+
+      state.words.unshift(newWord);
+      saveState();
+
+      ['input-en', 'input-ar', 'input-v2', 'input-v3', 'input-phonetic', 'input-example', 'input-syn', 'input-ant'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+
+      recordActivity();
+      renderAll();
+      showToast(`تمت إضافة "${en}" إلى قاموسك`);
+    }
+
+    function exportCSV() {
+      const headers = ['English', 'Arabic', 'POS', 'Tag', 'Phonetic', 'Example', 'Synonyms', 'Antonyms', 'V2', 'V3', 'Mastered'];
+      const rows = state.words.map(w => [
+        w.en, w.ar, w.pos, w.tag || 'عام', w.phonetic || '', w.example || '', w.syn || '', w.ant || '', w.v2 || '', w.v3 || '', w.mastered ? 'Yes' : 'No'
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'lexiflow_words.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير القاموس بصيغة CSV');
+    }
+
+    function parseCSVLine(line) {
+      const cols = [];
+      let cur = '', inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          cols.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      cols.push(cur.trim());
+      return cols;
+    }
+
+    function importCSV(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const raw = String(e.target.result).replace(/^\uFEFF/, '');
+        const lines = raw.split(/\r?\n/).filter(l => l.trim());
+        const existing = new Set(state.words.map(w => w.en.trim().toLowerCase()));
+        let added = 0;
+        let skipped = 0;
+        lines.forEach((line, idx) => {
+          if (idx === 0 && line.replace(/^"/, '').toLowerCase().startsWith('english')) return;
+          const cols = parseCSVLine(line);
+          if (cols[0] && cols[1]) {
+            const key = cols[0].trim().toLowerCase();
+            if (existing.has(key)) {
+              skipped++;
+              return;
+            }
+            existing.add(key);
+            state.words.unshift({
+              id: 'imp_' + Date.now() + '_' + idx,
+              en: cols[0],
+              ar: cols[1],
+              pos: POS_META[cols[2]] ? cols[2] : 'other',
+              tag: cols[3] || 'عام',
+              phonetic: cols[4] || '',
+              example: cols[5] || '',
+              syn: cols[6] || '',
+              ant: cols[7] || '',
+              v2: cols[8] || '',
+              v3: cols[9] || '',
+              mastered: cols[10] === 'Yes',
+              favorite: false,
+              nextReview: Date.now(),
+              createdAt: Math.floor(Date.now() / 1000)
+            });
+            added++;
+          }
+        });
+        if (added > 0) {
+          saveState();
+          renderAll();
+          showToast(skipped > 0 ? `تم استيراد ${added} كلمة وتجاهل ${skipped} مكررة` : `تم استيراد ${added} كلمة بنجاح`);
+        } else if (skipped > 0) {
+          showToast(`جميع الكلمات (${skipped}) موجودة مسبقاً ولم يتم تكرارها`);
+        } else {
+          showToast('لم يتم العثور على كلمات صالحة في الملف');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function renderGrammar() {
+      const list = document.getElementById('grammar-list');
+      const q = state.grammarSearch.trim().toLowerCase();
+      const filtered = state.grammarRules.filter(g => {
+        if (state.grammarFilter !== 'all' && g.category !== state.grammarFilter) return false;
+        if (q && !`${g.title} ${g.formula} ${g.desc} ${g.example}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="surface-card col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center text-sm text-slate-500">لا توجد قواعد مطابقة لبحثك.</div>';
+        return;
+      }
+      const catLabels = { tenses: 'الأزمنة', structures: 'التراكيب', custom: 'قاعدة مخصصة' };
+      list.innerHTML = filtered.map(g => `
+        <article class="surface-card bg-white border ${g.mastered ? 'border-emerald-300' : 'border-slate-200'} rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-bold text-base">${escapeHtml(g.title)}</h3>
+              <span class="shrink-0 px-2.5 py-0.5 rounded-lg text-[11px] font-medium accent-soft-bg">${catLabels[g.category] || 'قاعدة'}</span>
+            </div>
+            <div dir="ltr" class="px-3 py-2 rounded-xl bg-slate-900 text-emerald-300 font-mono text-xs overflow-x-auto">
+              ${escapeHtml(g.formula)}
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 text-muted leading-relaxed">${escapeHtml(g.desc)}</p>
+            ${g.neg || g.yesNoQ || g.whQ || g.q ? `<div dir="ltr" class="text-[11px] text-slate-600 text-muted space-y-1 bg-slate-50/80 surface-muted rounded-xl p-2.5">
+              ${g.yesNoQ ? `<div><b class="text-indigo-600">Yes/No Q:</b> ${escapeHtml(g.yesNoQ)}</div>` : ''}
+              ${g.whQ ? `<div><b class="text-purple-600">Wh-Question:</b> ${escapeHtml(g.whQ)}</div>` : ''}
+              ${!g.yesNoQ && g.q ? `<div><b class="text-indigo-600">Question:</b> ${escapeHtml(g.q)}</div>` : ''}
+              ${g.neg ? `<div><b class="text-rose-600">Negative:</b> ${escapeHtml(g.neg)}</div>` : ''}
+            </div>` : ''}
+            ${g.keywords ? `<div class="text-[11px] text-slate-500 text-muted"><b>كلمات دلالية:</b> <span dir="ltr">${escapeHtml(g.keywords)}</span></div>` : ''}
+            <div class="surface-muted flex items-center justify-between gap-2 bg-slate-50 rounded-xl px-3 py-2">
+              <span dir="ltr" class="text-xs font-medium">"${escapeHtml(g.example)}"</span>
+              <button type="button" data-gr-speak="${escapeHtml(g.example)}" class="w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 flex items-center justify-center text-xs shrink-0">🔊</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-2.5 border-t border-slate-100">
+            <button type="button" data-gr-master="${g.id}" class="text-xs font-medium px-2.5 py-1.5 rounded-lg transition-colors ${g.mastered ? 'bg-emerald-50 text-emerald-700' : 'surface-muted bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+              ${g.mastered ? '✓ تم الفهم' : '○ قيد المراجعة'}
+            </button>
+            <div class="flex items-center gap-1"><button type="button" data-gr-edit="${g.id}" title="تعديل القاعدة" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-xs transition-colors">✏️</button><button type="button" data-gr-del="${g.id}" title="حذف القاعدة" class="w-8 h-8 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 flex items-center justify-center text-sm transition-colors">🗑️</button></div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function loadProgress() {
+      const today = new Date().toISOString().slice(0, 10);
+      try {
+        const saved = JSON.parse(localStorage.getItem('lexiflow_progress_v1') || 'null');
+        if (saved) {
+          if (saved.date === today) {
+            state.progress = saved;
+          } else {
+            const yesterday = new Date(Date.now() - DAY_MS).toISOString().slice(0, 10);
+            state.progress = { date: today, count: 0, goal: saved.goal || 10, streak: saved.date === yesterday ? (saved.streak || 1) + 1 : 1 };
+          }
+          return;
+        }
+      } catch (e) {}
+      state.progress = { date: today, count: 0, goal: 10, streak: 1 };
+    }
+    function recordActivity() {
+      state.progress.count++;
+      try { localStorage.setItem('lexiflow_progress_v1', JSON.stringify(state.progress)); } catch (e) {}
+      renderProgress();
+    }
+    function renderProgress() {
+      const { count, goal, streak } = state.progress;
+      document.getElementById('streak-days').textContent = streak;
+      document.getElementById('daily-progress-text').textContent = `${count} / ${goal}`;
+      const pct = Math.min(100, Math.round((count / Math.max(1, goal)) * 100));
+      document.getElementById('daily-progress-bar').style.width = pct + '%';
+    }
+
+    function renderBuilder() {
+      const tray = document.getElementById('builder-answer-tray');
+      const bank = document.getElementById('builder-word-bank');
+      tray.innerHTML = state.builderChosen.length === 0
+        ? '<span class="text-xs text-slate-400">اضغط على الكلمات أدناه لترتيبها هنا...</span>'
+        : state.builderChosen.map(c => `<button type="button" data-tray-id="${c.id}" class="accent-bg px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium cursor-pointer">${escapeHtml(c.text)}</button>`).join('');
+      bank.innerHTML = state.builderPool.map(c => `<button type="button" data-bank-id="${c.id}" class="surface-card bg-white border border-slate-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium hover:border-indigo-400 cursor-pointer">${escapeHtml(c.text)}</button>`).join('');
+    }
+
+    function renderIrregularVerbs() {
+      const tbody = document.getElementById('irregular-tbody');
+      const q = state.irregularSearch.trim().toLowerCase();
+      const rows = state.irregularVerbs.filter(v => !q || `${v.v1} ${v.v2} ${v.v3} ${v.ar}`.toLowerCase().includes(q));
+      tbody.innerHTML = rows.map(v => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="py-3 px-4 font-bold" dir="ltr">${escapeHtml(v.v1)}</td>
+          <td class="py-3 px-4 text-emerald-700 font-medium" dir="ltr">${escapeHtml(v.v2)}</td>
+          <td class="py-3 px-4 text-indigo-700 font-medium" dir="ltr">${escapeHtml(v.v3)}</td>
+          <td class="py-3 px-4">${escapeHtml(v.ar)}</td>
+          <td class="py-3 px-4 text-center">
+            <div class="inline-flex items-center gap-1.5">
+              <button type="button" data-irr-speak="${escapeHtml(v.v1)}, ${escapeHtml(v.v2)}, ${escapeHtml(v.v3)}" class="surface-muted w-7 h-7 rounded-lg bg-slate-100 text-xs">🔊</button>
+              <button type="button" data-irr-add="${escapeHtml(v.id)}" class="accent-soft-bg px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">+ أضف لقاموسي</button>
+              <button type="button" data-irr-del="${escapeHtml(v.id)}" title="حذف الفعل" class="w-7 h-7 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 text-xs">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function analyzeReadingText() {
+      const text = document.getElementById('reading-input').value;
+      const out = document.getElementById('reading-output');
+      const dictMap = {};
+      state.words.forEach(w => { dictMap[w.en.trim().toLowerCase()] = w; });
+      let matches = 0;
+      const html = text.split(/([A-Za-z']+)/).map(part => {
+        const key = part.toLowerCase();
+        if (dictMap[key]) {
+          matches++;
+          return `<button type="button" data-read-word="${escapeHtml(key)}" class="px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 font-semibold hover:bg-indigo-200 cursor-pointer transition-colors">${escapeHtml(part)}</button>`;
+        }
+        return escapeHtml(part);
+      }).join('');
+      out.innerHTML = html || '<span class="text-slate-400 text-xs">أدخل نصاً واضغط تحليل...</span>';
+      document.getElementById('reading-match-count').textContent = `${matches} كلمة مطابقة`;
+    }
+
+    function openEditModal(type, id) {
+      state.editTarget = { type, id };
+      const fields = document.getElementById('edit-modal-fields');
+      if (type === 'word') {
+        const w = state.words.find(x => x.id === id);
+        if (!w) return;
+        document.getElementById('edit-modal-title').textContent = `تعديل الكلمة: ${w.en}`;
+        fields.innerHTML = `
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="block text-xs mb-1">الإنجليزية</label><input id="ed-en" dir="ltr" value="${escapeHtml(w.en)}" class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs" /></div>
+            <div><label class="block text-xs mb-1">العربية</label><input id="ed-ar" value="${escapeHtml(w.ar)}" class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="block text-xs mb-1">التصنيف</label>
+              <select id="ed-pos" class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs">
+                <option value="noun" ${w.pos==='noun'?'selected':''}>اسم (Noun)</option>
+                <option value="verb" ${w.pos==='verb'?'selected':''}>فعل (Verb)</option>
+                <option value="adj" ${w.pos==='adj'?'selected':''}>صفة (Adj)</option>
+                <option value="adv" ${w.pos==='adv'?'selected':''}>ظرف (Adv)</option>
+                <option value="other" ${w.pos==='other'?'selected':''}>أخرى</option>
+              </select>
+            </div>
+            <div><label class="block text-xs mb-1">الموضوع</label><input id="ed-tag" value="${escapeHtml(w.tag || 'عام')}" class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs" /></div>
+          </div>
+          <div id="ed-verb-fields" class="${w.pos === 'verb' ? '' : 'hidden'} grid grid-cols-2 gap-2.5">
+            <div><label class="block text-xs mb-1">V2 (للأفعال)</label><input id="ed-v2" dir="ltr" value="${escapeHtml(w.v2 || '')}" class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs" /></div>
+            <div><label class="block text-xs mb-1">V3 (للأفعال)</label><input id="ed-v3" dir="ltr" value="${escapeHtml(w.v3 || '')}" class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs" /></div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs">المثال</label>
+              <button id="ed-suggest-ex-btn" type="button" class="text-[11px] font-semibold text-indigo-600 hover:underline cursor-pointer">✨ اقتراح جملة تلقائياً</button>
+            </div>
+            <input id="ed-ex" dir="ltr" value="${escapeHtml(w.example || '')}" class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="block text-xs mb-1">المترادفات</label><input id="ed-syn" dir="ltr" value="${escapeHtml(w.syn || '')}" class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs" /></div>
+            <div><label class="block text-xs mb-1">الأضداد</label><input id="ed-ant" dir="ltr" value="${escapeHtml(w.ant || '')}" class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs" /></div>
+          </div>`;
+      } else {
+        const g = state.grammarRules.find(x => x.id === id);
+        if (!g) return;
+        document.getElementById('edit-modal-title').textContent = `تعديل القاعدة`;
+        fields.innerHTML = `
+          <div><label class="block text-xs mb-1">اسم القاعدة</label><input id="ed-gr-title" value="${escapeHtml(g.title)}" class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs" /></div>
+          <div><label class="block text-xs mb-1">الصيغة (Formula)</label><input id="ed-gr-formula" dir="ltr" value="${escapeHtml(g.formula)}" class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs" /></div>
+          <div><label class="block text-xs mb-1">الشرح</label><input id="ed-gr-desc" value="${escapeHtml(g.desc)}" class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs" /></div>
+          <div><label class="block text-xs mb-1">المثال</label><input id="ed-gr-ex" dir="ltr" value="${escapeHtml(g.example)}" class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs" /></div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="block text-xs mb-1">Yes/No Question</label><input id="ed-gr-yn" dir="ltr" value="${escapeHtml(g.yesNoQ || '')}" class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs" /></div>
+            <div><label class="block text-xs mb-1">Wh-Question</label><input id="ed-gr-wh" dir="ltr" value="${escapeHtml(g.whQ || '')}" class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs" /></div>
+          </div>
+          <div><label class="block text-xs mb-1">النفي (Negative)</label><input id="ed-gr-neg" dir="ltr" value="${escapeHtml(g.neg || '')}" class="surface-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs" /></div>`;
+      }
+      if (type === 'word') {
+        document.getElementById('ed-pos').addEventListener('change', (e) => {
+          document.getElementById('ed-verb-fields').classList.toggle('hidden', e.target.value !== 'verb');
+        });
+        document.getElementById('ed-suggest-ex-btn').addEventListener('click', () => {
+          generateExampleFor(
+            document.getElementById('ed-en').value.trim(),
+            document.getElementById('ed-pos').value,
+            document.getElementById('ed-ex'),
+            document.getElementById('ed-suggest-ex-btn')
+          );
+        });
+      }
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    async function generateExampleFor(word, pos, exInput, btn) {
+      if (!word) { showToast('اكتب الكلمة بالإنجليزية أولاً'); return; }
+      if (btn) btn.textContent = '⏳ جاري التوليد...';
+      let foundExample = '';
+      try {
+        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            for (const entry of data) {
+              for (const m of (entry.meanings || [])) {
+                for (const d of (m.definitions || [])) {
+                  if (d.example) { foundExample = d.example; break; }
+                }
+                if (foundExample) break;
+              }
+              if (foundExample) break;
+            }
+          }
+        }
+      } catch (e) {}
+
+      if (!foundExample) {
+        const w = word.toLowerCase();
+        if (pos === 'verb') foundExample = `We decided to ${w} together yesterday.`;
+        else if (pos === 'noun') foundExample = `This ${w} is very useful in daily life.`;
+        else if (pos === 'adj') foundExample = `The result was remarkably ${w}.`;
+        else if (pos === 'adv') foundExample = `She completed the task ${w}.`;
+        else foundExample = `Let's use "${word}" in a real conversation.`;
+      }
+      exInput.value = foundExample;
+      if (btn) btn.textContent = '✨ اقتراح جملة تلقائياً';
+    }
+    function generateExampleSentence() {
+      generateExampleFor(
+        document.getElementById('input-en').value.trim(),
+        state.selectedPosForForm,
+        document.getElementById('input-example'),
+        document.getElementById('suggest-example-btn')
+      );
+    }
+
+    function renderAll() {
+      renderStats();
+      renderFilterChips();
+      renderWordsList();
+      renderFlashcard();
+      renderGrammar();
+      renderIrregularVerbs();
+      renderProgress();
+    }
+
+    function initApp() {
+      loadState();
+      loadGrammar();
+      loadIrregular();
+      loadProgress();
+      renderAll();
+
+      document.getElementById('main-nav').addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if (btn) switchTab(btn.dataset.tab);
+      });
+
+      document.getElementById('voice-toggle').addEventListener('click', (e) => {
+        state.voiceLang = state.voiceLang === 'en-US' ? 'en-GB' : 'en-US';
+        e.currentTarget.textContent = state.voiceLang === 'en-US' ? '🇺🇸 US' : '🇬🇧 UK';
+        showToast(state.voiceLang === 'en-US' ? 'اللكنة الأمريكية (US)' : 'اللكنة البريطانية (UK)');
+      });
+
+      document.getElementById('refresh-btn').addEventListener('click', () => {
+        const icon = document.getElementById('refresh-icon');
+        icon.style.transform = 'rotate(360deg)';
+        setTimeout(() => { icon.style.transform = ''; }, 500);
+        loadState();
+        loadGrammar();
+        loadIrregular();
+        renderAll();
+        if (state.activeTab === 'quiz') startQuizSession();
+        showToast('تم تحديث الموقع والبيانات ✓');
+      });
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        document.documentElement.classList.toggle('dark', state.darkMode);
+        document.getElementById('theme-icon').textContent = state.darkMode ? '☀️' : '🌙';
+      });
+
+      document.getElementById('accent-picker').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-accent]');
+        if (!btn) return;
+        const accent = btn.dataset.accent;
+        state.accent = accent;
+        if (accent === 'indigo') document.documentElement.removeAttribute('data-accent');
+        else document.documentElement.setAttribute('data-accent', accent);
+        document.querySelectorAll('#accent-picker [data-accent]').forEach(dot => {
+          const active = dot.dataset.accent === accent;
+          dot.classList.toggle('ring-2', active);
+          dot.classList.toggle('ring-offset-1', active);
+          dot.classList.toggle('opacity-70', !active);
+        });
+      });
+
+      document.getElementById('pos-selector').addEventListener('click', (e) => {
+        const btn = e.target.closest('.pos-pill');
+        if (!btn) return;
+        state.selectedPosForForm = btn.dataset.pos;
+        document.getElementById('verb-fields').classList.toggle('hidden', state.selectedPosForForm !== 'verb');
+        document.querySelectorAll('.pos-pill').forEach(p => {
+          const pos = p.dataset.pos;
+          if (pos === state.selectedPosForForm) {
+            p.className = `pos-pill px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-all ${POS_META[pos].activeBg}`;
+          } else {
+            p.className = 'pos-pill surface-input px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-all bg-slate-50 text-slate-700 border-slate-200';
+          }
+        });
+      });
+
+      document.getElementById('suggest-example-btn').addEventListener('click', generateExampleSentence);
+      document.getElementById('input-example').addEventListener('focus', () => {
+        if (!document.getElementById('input-example').value.trim() && document.getElementById('input-en').value.trim()) {
+          generateExampleSentence();
+        }
+      });
+
+      document.getElementById('toggle-extra-fields').addEventListener('click', () => {
+        const box = document.getElementById('extra-fields');
+        const hidden = box.classList.toggle('hidden');
+        document.getElementById('extra-arrow').textContent = hidden ? '+' : '−';
+      });
+
+      document.getElementById('add-word-btn').addEventListener('click', addWord);
+      ['input-en', 'input-ar'].forEach(id => {
+        document.getElementById(id).addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); addWord(); }
+        });
+      });
+
+      document.getElementById('search-input').addEventListener('input', (e) => { state.searchQuery = e.target.value; renderWordsList(); });
+      document.getElementById('tag-filter').addEventListener('change', (e) => { state.tagFilter = e.target.value; renderWordsList(); });
+      document.getElementById('status-filter').addEventListener('change', (e) => { state.statusFilter = e.target.value; renderWordsList(); });
+      document.getElementById('sort-select').addEventListener('change', (e) => { state.sortBy = e.target.value; renderWordsList(); });
+
+      document.getElementById('filter-chips').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-filter-pos]');
+        if (!btn) return;
+        state.activePosFilter = btn.dataset.filterPos;
+        renderFilterChips();
+        renderWordsList();
+      });
+
+      document.getElementById('export-csv-btn').addEventListener('click', exportCSV);
+      document.getElementById('import-csv-input').addEventListener('change', (e) => {
+        if (e.target.files[0]) importCSV(e.target.files[0]);
+        e.target.value = '';
+      });
+
+      document.getElementById('words-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        if (action === 'speak') { speakWord(btn.dataset.word); return; }
+        const idx = state.words.findIndex(w => w.id === btn.dataset.id);
+        if (idx === -1) return;
+        if (action === 'toggle-mastered') { state.words[idx].mastered = !state.words[idx].mastered; saveState(); renderAll(); }
+        else if (action === 'edit') { openEditModal('word', btn.dataset.id); }
+        else if (action === 'toggle-fav') { state.words[idx].favorite = !state.words[idx].favorite; saveState(); renderAll(); }
+        else if (action === 'delete') {
+          const removed = state.words.splice(idx, 1)[0];
+          saveState();
+          renderAll();
+          showToast(`تم حذف "${removed.en}"`);
+        }
+      });
+
+      // Flashcards & SRS
+      document.getElementById('flashcard-stage').addEventListener('click', (e) => {
+        if (e.target.closest('#fc-speak-btn')) return;
+        state.flashcardFlipped = !state.flashcardFlipped;
+        document.getElementById('flashcard-inner').classList.toggle('rotate-y-180', state.flashcardFlipped);
+      });
+
+      document.getElementById('fc-speak-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const deck = getFlashcardDeck();
+        if (deck[state.flashcardIndex]) speakWord(deck[state.flashcardIndex].en);
+      });
+
+      document.getElementById('fc-prev').addEventListener('click', () => { state.flashcardFlipped = false; state.flashcardIndex--; renderFlashcard(); });
+      document.getElementById('fc-next').addEventListener('click', () => { state.flashcardFlipped = false; state.flashcardIndex++; renderFlashcard(); });
+      document.getElementById('flashcard-filter').addEventListener('change', (e) => {
+        state.flashcardFilter = e.target.value;
+        state.flashcardIndex = 0;
+        state.flashcardFlipped = false;
+        renderFlashcard();
+      });
+
+      document.querySelectorAll('.srs-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const deck = getFlashcardDeck();
+          const card = deck[state.flashcardIndex];
+          if (!card) return;
+          const days = Number(btn.dataset.srs);
+          card.nextReview = Date.now() + days * DAY_MS;
+          if (days >= 7) card.mastered = true;
+          saveState();
+          state.flashcardFlipped = false;
+          state.flashcardIndex++;
+          recordActivity();
+          renderAll();
+          showToast(`تمت جدولة "${card.en}" بعد ${days} يوم`);
+        });
+      });
+
+      // Quiz
+      document.querySelectorAll('.quiz-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.quizMode = btn.dataset.quizMode;
+          document.querySelectorAll('.quiz-mode-btn').forEach(b => {
+            const active = b.dataset.quizMode === state.quizMode;
+            b.className = active
+              ? 'quiz-mode-btn accent-bg px-3 py-1.5 rounded-xl text-xs font-medium'
+              : 'quiz-mode-btn surface-muted px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-medium';
+          });
+          startQuizSession();
+        });
+      });
+
+      document.getElementById('quiz-speak-btn').addEventListener('click', () => {
+        if (state.quizCurrent) speakWord(state.quizCurrent.en);
+      });
+
+      document.getElementById('quiz-mcq-options').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-quiz-choice]');
+        if (!btn || state.quizAnswered || !state.quizCurrent) return;
+        state.quizAnswered = true;
+        state.quizTotal++;
+        const isCorrect = btn.dataset.quizChoice === state.quizCurrent.id;
+        if (isCorrect) {
+          state.quizScore++;
+          btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-800');
+          showQuizFeedback(true, 'إجابة صحيحة! أحسنت 👏');
+        } else {
+          btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-800');
+          showQuizFeedback(false, `إجابة خاطئة — الترجمة الصحيحة: ${state.quizCurrent.ar}`);
+        }
+      });
+
+      document.getElementById('quiz-listen-normal').addEventListener('click', () => {
+        if (state.quizCurrent) speakWord(state.quizCurrent.en, 0.95);
+      });
+      document.getElementById('quiz-listen-slow').addEventListener('click', () => {
+        if (state.quizCurrent) speakWord(state.quizCurrent.en, 0.6);
+      });
+      document.getElementById('quiz-hint-btn').addEventListener('click', () => {
+        document.getElementById('quiz-hint-text').classList.toggle('hidden');
+      });
+      document.getElementById('quiz-spelling-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('quiz-spelling-check').click();
+        }
+      });
+
+      document.getElementById('toggle-vkb-btn').addEventListener('click', (e) => {
+        state.useVirtualKeyboard = !state.useVirtualKeyboard;
+        const vkb = document.getElementById('virtual-keyboard');
+        const inp = document.getElementById('quiz-spelling-input');
+        vkb.classList.toggle('hidden', !state.useVirtualKeyboard);
+        inp.setAttribute('inputmode', state.useVirtualKeyboard ? 'none' : 'text');
+        e.currentTarget.textContent = state.useVirtualKeyboard ? '⌨️ إخفاء اللوحة المدمجة' : '⌨️ تفعيل اللوحة المدمجة';
+      });
+
+      document.getElementById('virtual-keyboard').addEventListener('click', (e) => {
+        const btn = e.target.closest('.vkb-key');
+        if (!btn) return;
+        const inp = document.getElementById('quiz-spelling-input');
+        const key = btn.dataset.key;
+        if (key === 'BACKSPACE') {
+          inp.value = inp.value.slice(0, -1);
+        } else {
+          inp.value += key;
+        }
+      });
+
+      document.getElementById('quiz-spelling-check').addEventListener('click', () => {
+        if (state.quizAnswered || !state.quizCurrent) return;
+        const val = document.getElementById('quiz-spelling-input').value.trim().toLowerCase();
+        if (!val) return;
+        state.quizAnswered = true;
+        state.quizTotal++;
+        const target = state.quizCurrent.en.trim().toLowerCase();
+        if (val === target) {
+          state.quizScore++;
+          showQuizFeedback(true, `إملاء صحيح! "${state.quizCurrent.en}" (${state.quizCurrent.ar}) 👏`);
+        } else {
+          showQuizFeedback(false, `الصحيح هو: ${state.quizCurrent.en} (${state.quizCurrent.ar})`);
+        }
+      });
+
+      document.getElementById('quiz-filter').addEventListener('change', (e) => {
+        state.quizFilter = e.target.value;
+        startQuizSession();
+      });
+      document.getElementById('quiz-next-btn').addEventListener('click', () => {
+        state.quizIndex++;
+        loadCurrentQuestion();
+      });
+      document.getElementById('quiz-restart-btn').addEventListener('click', startQuizSession);
+
+      // Grammar Events
+      document.getElementById('toggle-add-grammar').addEventListener('click', () => {
+        document.getElementById('add-grammar-panel').classList.toggle('hidden');
+      });
+
+      document.getElementById('save-grammar-btn').addEventListener('click', () => {
+        const title = document.getElementById('gr-title').value.trim();
+        const formula = document.getElementById('gr-formula').value.trim();
+        const desc = document.getElementById('gr-desc').value.trim();
+        const example = document.getElementById('gr-example').value.trim();
+        if (!title || !formula || !desc || !example) {
+          showToast('يرجى ملء جميع الحقول المطلوبة للقاعدة');
+          return;
+        }
+        state.grammarRules.unshift({
+          id: 'g_' + Date.now(),
+          title,
+          category: document.getElementById('gr-category').value,
+          formula,
+          desc,
+          example,
+          yesNoQ: document.getElementById('gr-yesno').value.trim(),
+          whQ: document.getElementById('gr-wh').value.trim(),
+          neg: document.getElementById('gr-neg').value.trim(),
+          keywords: '',
+          mastered: false
+        });
+        saveGrammar();
+        ['gr-title', 'gr-formula', 'gr-desc', 'gr-example', 'gr-yesno', 'gr-wh', 'gr-neg'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('add-grammar-panel').classList.add('hidden');
+        renderGrammar();
+        showToast('تمت إضافة القاعدة بنجاح');
+      });
+
+      document.getElementById('grammar-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-gr-filter]');
+        if (!btn) return;
+        state.grammarFilter = btn.dataset.grFilter;
+        document.querySelectorAll('.gr-filter-btn').forEach(b => {
+          const active = b.dataset.grFilter === state.grammarFilter;
+          b.className = active
+            ? 'gr-filter-btn accent-bg px-3 py-1.5 rounded-xl text-xs font-medium'
+            : 'gr-filter-btn surface-muted px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-medium';
+        });
+        renderGrammar();
+      });
+
+      document.getElementById('grammar-search').addEventListener('input', (e) => {
+        state.grammarSearch = e.target.value;
+        renderGrammar();
+      });
+
+      document.getElementById('grammar-list').addEventListener('click', (e) => {
+        const speakBtn = e.target.closest('[data-gr-speak]');
+        if (speakBtn) { speakWord(speakBtn.dataset.grSpeak); return; }
+        const masterBtn = e.target.closest('[data-gr-master]');
+        if (masterBtn) {
+          const rule = state.grammarRules.find(r => r.id === masterBtn.dataset.grMaster);
+          if (rule) { rule.mastered = !rule.mastered; saveGrammar(); renderGrammar(); }
+          return;
+        }
+        const editBtn = e.target.closest('[data-gr-edit]');
+        if (editBtn) { openEditModal('grammar', editBtn.dataset.grEdit); return; }
+        const delBtn = e.target.closest('[data-gr-del]');
+        if (delBtn) {
+          state.grammarRules = state.grammarRules.filter(r => r.id !== delBtn.dataset.grDel);
+          saveGrammar();
+          renderGrammar();
+          showToast('تم حذف القاعدة');
+        }
+      });
+      // Grammar Sub-tabs & Irregular Verbs
+      document.querySelectorAll('.gr-subtab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.grammarSubTab = btn.dataset.grSubtab;
+          document.querySelectorAll('.gr-subtab-btn').forEach(b => {
+            const active = b.dataset.grSubtab === state.grammarSubTab;
+            b.className = active ? 'gr-subtab-btn accent-bg px-3 py-1.5 rounded-lg text-xs font-medium' : 'gr-subtab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600';
+          });
+          document.getElementById('grammar-rules-container').classList.toggle('hidden', state.grammarSubTab !== 'rules');
+          document.getElementById('grammar-irregular-container').classList.toggle('hidden', state.grammarSubTab !== 'irregular');
+        });
+      });
+
+      document.getElementById('irregular-search').addEventListener('input', (e) => {
+        state.irregularSearch = e.target.value;
+        renderIrregularVerbs();
+      });
+
+      document.getElementById('toggle-add-irregular').addEventListener('click', () => {
+        document.getElementById('add-irregular-panel').classList.toggle('hidden');
+      });
+
+      document.getElementById('save-irregular-btn').addEventListener('click', () => {
+        const v1 = document.getElementById('irr-v1').value.trim();
+        const v2 = document.getElementById('irr-v2').value.trim();
+        const v3 = document.getElementById('irr-v3').value.trim();
+        const ar = document.getElementById('irr-ar').value.trim();
+        if (!v1 || !v2 || !v3 || !ar) {
+          showToast('يرجى إدخال V1 و V2 و V3 والمعنى بالعربية');
+          return;
+        }
+        state.irregularVerbs.unshift({ id: 'irr_' + Date.now(), v1, v2, v3, ar });
+        saveIrregular();
+        ['irr-v1', 'irr-v2', 'irr-v3', 'irr-ar'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('add-irregular-panel').classList.add('hidden');
+        renderIrregularVerbs();
+        showToast(`تمت إضافة الفعل الشاذ "${v1}"`);
+      });
+
+      document.getElementById('irregular-tbody').addEventListener('click', (e) => {
+        const sp = e.target.closest('[data-irr-speak]');
+        if (sp) { speakWord(sp.dataset.irrSpeak, 0.85); return; }
+        const addB = e.target.closest('[data-irr-add]');
+        if (addB) {
+          const v = state.irregularVerbs.find(x => x.id === addB.dataset.irrAdd);
+          if (!v) return;
+          state.words.unshift({ id: 'w_irr_' + Date.now(), en: v.v1, ar: v.ar, pos: 'verb', tag: 'عام', v2: v.v2, v3: v.v3, phonetic: '', example: '', syn: '', ant: '', mastered: false, favorite: false, nextReview: Date.now(), createdAt: Math.floor(Date.now()/1000) });
+          saveState();
+          recordActivity();
+          renderAll();
+          showToast(`تمت إضافة "${v.v1}" مع تصريفاته إلى قاموسك`);
+          return;
+        }
+        const delB = e.target.closest('[data-irr-del]');
+        if (delB) {
+          state.irregularVerbs = state.irregularVerbs.filter(x => x.id !== delB.dataset.irrDel);
+          saveIrregular();
+          renderIrregularVerbs();
+          showToast('تم حذف الفعل من الجدول');
+        }
+      });
+
+      // Sentence Builder Events
+      document.getElementById('builder-word-bank').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-bank-id]');
+        if (!btn) return;
+        const id = Number(btn.dataset.bankId);
+        const idx = state.builderPool.findIndex(x => x.id === id);
+        if (idx > -1) {
+          state.builderChosen.push(state.builderPool.splice(idx, 1)[0]);
+          renderBuilder();
+        }
+      });
+      document.getElementById('builder-answer-tray').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-tray-id]');
+        if (!btn) return;
+        const id = Number(btn.dataset.trayId);
+        const idx = state.builderChosen.findIndex(x => x.id === id);
+        if (idx > -1) {
+          state.builderPool.push(state.builderChosen.splice(idx, 1)[0]);
+          renderBuilder();
+        }
+      });
+      document.getElementById('builder-clear-btn').addEventListener('click', () => {
+        state.builderPool = [...state.builderPool, ...state.builderChosen];
+        state.builderChosen = [];
+        renderBuilder();
+      });
+      document.getElementById('builder-check-btn').addEventListener('click', () => {
+        if (state.quizAnswered || !state.builderTarget) return;
+        const attempt = state.builderChosen.map(x => x.text).join(' ').trim();
+        if (!attempt) return;
+        state.quizAnswered = true;
+        state.quizTotal++;
+        if (attempt.toLowerCase() === state.builderTarget.en.toLowerCase()) {
+          state.quizScore++;
+          showQuizFeedback(true, 'ترتيب ممتاز وصحيح! 👏');
+          speakWord(state.builderTarget.en);
+        } else {
+          showQuizFeedback(false, `الترتيب الصحيح: ${state.builderTarget.en}`);
+        }
+        recordActivity();
+      });
+
+      // Reading Highlighter Events
+      document.getElementById('reading-sample-btn').addEventListener('click', () => {
+        document.getElementById('reading-input').value = 'Our team decided to collaborate closely on the new project. Even when problems appeared, everyone stayed resilient and worked effortlessly until we achieved a major breakthrough.';
+        analyzeReadingText();
+      });
+      document.getElementById('reading-analyze-btn').addEventListener('click', analyzeReadingText);
+      document.getElementById('reading-output').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-read-word]');
+        if (!btn) return;
+        const w = state.words.find(x => x.en.trim().toLowerCase() === btn.dataset.readWord);
+        if (!w) return;
+        const meta = POS_META[w.pos] || POS_META.other;
+        document.getElementById('rp-en').textContent = w.en;
+        document.getElementById('rp-pos').textContent = meta.label;
+        document.getElementById('rp-ar').textContent = w.ar;
+        document.getElementById('reading-word-popup').classList.remove('hidden');
+      });
+      document.getElementById('rp-speak').addEventListener('click', () => {
+        const txt = document.getElementById('rp-en').textContent;
+        if (txt) speakWord(txt);
+      });
+
+      // Edit Modal Events
+      const closeEdit = () => document.getElementById('edit-modal').classList.add('hidden');
+      document.getElementById('close-edit-modal').addEventListener('click', closeEdit);
+      document.getElementById('cancel-edit-btn').addEventListener('click', closeEdit);
+      document.getElementById('save-edit-btn').addEventListener('click', () => {
+        if (!state.editTarget) return;
+        if (state.editTarget.type === 'word') {
+          const w = state.words.find(x => x.id === state.editTarget.id);
+          if (w) {
+            w.en = document.getElementById('ed-en').value.trim() || w.en;
+            w.ar = document.getElementById('ed-ar').value.trim() || w.ar;
+            w.pos = document.getElementById('ed-pos').value;
+            w.tag = document.getElementById('ed-tag').value.trim() || 'عام';
+            w.v2 = document.getElementById('ed-v2').value.trim();
+            w.v3 = document.getElementById('ed-v3').value.trim();
+            w.example = document.getElementById('ed-ex').value.trim();
+            w.syn = document.getElementById('ed-syn').value.trim();
+            w.ant = document.getElementById('ed-ant').value.trim();
+            saveState();
+          }
+        } else {
+          const g = state.grammarRules.find(x => x.id === state.editTarget.id);
+          if (g) {
+            g.title = document.getElementById('ed-gr-title').value.trim() || g.title;
+            g.formula = document.getElementById('ed-gr-formula').value.trim() || g.formula;
+            g.desc = document.getElementById('ed-gr-desc').value.trim() || g.desc;
+            g.example = document.getElementById('ed-gr-ex').value.trim() || g.example;
+            g.yesNoQ = document.getElementById('ed-gr-yn').value.trim();
+            g.whQ = document.getElementById('ed-gr-wh').value.trim();
+            g.neg = document.getElementById('ed-gr-neg').value.trim();
+            saveGrammar();
+          }
+        }
+        closeEdit();
+        renderAll();
+        showToast('تم حفظ التعديلات ✓');
+      });
+
+      // Goal Modal Events
+      document.getElementById('edit-goal-btn').addEventListener('click', () => {
+        document.getElementById('goal-input').value = state.progress.goal;
+        document.getElementById('goal-modal').classList.remove('hidden');
+      });
+      document.getElementById('close-goal-modal').addEventListener('click', () => {
+        document.getElementById('goal-modal').classList.add('hidden');
+      });
+      document.getElementById('save-goal-btn').addEventListener('click', () => {
+        const val = Math.max(1, parseInt(document.getElementById('goal-input').value, 10) || 10);
+        state.progress.goal = val;
+        try { localStorage.setItem('lexiflow_progress_v1', JSON.stringify(state.progress)); } catch (e) {}
+        renderProgress();
+        document.getElementById('goal-modal').classList.add('hidden');
+        showToast('تم تحديث الهدف اليومي');
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
